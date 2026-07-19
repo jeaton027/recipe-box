@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { Tag, TagCategory } from "@/lib/types/database";
 import { categoryLabels, categoryOrder } from "@/lib/utils/tag-helpers";
 import SharesSection from "@/components/shares/SharesSection";
+import PendingSharesNotice from "@/components/shares/PendingSharesNotice";
 
 type Props = {
   email: string;
@@ -139,8 +140,9 @@ export default function ProfileClient({
         Profile
       </h1>
 
-      {/* Recipe sharing: inbox + sent (hidden when empty) */}
-      <SharesSection email={email} />
+      {/* Pending incoming shares - notification at the top; answered
+          shares appear in the Recipe Sharing history further down. */}
+      <PendingSharesNotice email={email} />
 
       {/* Account info */}
       <section className="mb-8 rounded-lg border border-border bg-white p-5">
@@ -431,6 +433,9 @@ export default function ProfileClient({
           </div>
         )}
       </section>
+
+      {/* Recipe sharing history: answered incoming + sent (hidden when empty) */}
+      <SharesSection email={email} />
 
       {/* About */}
       <section className="rounded-lg border border-border bg-white p-5">

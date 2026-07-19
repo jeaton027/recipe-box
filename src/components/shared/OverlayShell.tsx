@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 type Props = {
   open: boolean;
@@ -57,7 +58,11 @@ export default function OverlayShell({
 
   if (!open) return null;
 
-  return (
+  // Portal to <body>: `fixed inset-0` is only fullscreen when no ancestor
+  // creates a containing block. Rendering in place, an ancestor with
+  // backdrop-filter/transform (e.g. a sticky header bar) traps the overlay
+  // inside itself. (Safe with SSR — nothing renders until `open`.)
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex justify-center bg-black/30"
       onClick={handleBackdropClick}
@@ -95,6 +100,7 @@ export default function OverlayShell({
 
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

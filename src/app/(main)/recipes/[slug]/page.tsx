@@ -66,7 +66,10 @@ export default async function RecipeDetailPage({
     <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
       {/* Sticky action bar: back (installed app only) on the left, save +
           actions on the right. Stays pinned while scrolling long recipes. */}
-      <div className="sticky top-0 z-30 -mx-4 -mt-8 mb-4 flex items-center justify-between gap-2 border-b border-border bg-background/95 px-4 py-2 backdrop-blur-sm sm:-mx-6 sm:px-6 print:hidden">
+      {/* Solid background, no backdrop-blur: backdrop-filter would make this
+          bar the containing block for any `fixed` overlay opened from the
+          buttons inside it, trapping modals inside the bar. */}
+      <div className="sticky top-0 z-30 -mx-4 -mt-8 mb-4 flex items-center justify-between gap-2 border-b border-border bg-background px-4 py-2 sm:-mx-6 sm:px-6 print:hidden">
         <StandaloneBackButton className="" />
         <div className="ml-auto flex items-center gap-2">
           <SaveMenu

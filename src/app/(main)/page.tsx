@@ -151,6 +151,8 @@ export default async function HomePage() {
                 : undefined
             }
             recipes={seasonalRecipes}
+            viewAllHref={pickedTag ? `/browse/${pickedTag.id}` : undefined}
+            viewAllLabel="View all"
           />
 
           {/* 2. Current Lineup - only render if the user has any. Skip the
@@ -165,10 +167,14 @@ export default async function HomePage() {
           )}
 
           {/* 3. Recently made */}
+          {/* "tried" is the Made status bucket (includes favorites);
+              sort=cooked puts most recently cooked first. */}
           <HomeSection
             title="Recently Made"
             subtitle="Recipes you've cooked recently"
             recipes={triedRecipes}
+            viewAllHref="/recipes?status=tried&sort=cooked"
+            viewAllLabel="View all"
           />
 
           {/* 3. Recently added */}
