@@ -48,7 +48,8 @@ export default async function SearchPage({
   // If status filter is set but no other filters, query all recipes with that status
   if (statusFilter && recipeIds === null) {
     let q = supabase.from("recipes").select("id");
-    if (statusFilter === "tried") q = q.in("status", ["tried", "favorite"]);
+    if (statusFilter === "saved") q = q.eq("status", "saved");
+    else if (statusFilter === "tried") q = q.in("status", ["tried", "favorite"]);
     else if (statusFilter === "favorite") q = q.eq("status", "favorite");
     const { data } = await q;
     recipeIds = data?.map((r) => r.id) ?? [];
@@ -62,7 +63,8 @@ export default async function SearchPage({
       .select("*")
       .in("id", recipeIds)
       .order("title");
-    if (statusFilter === "tried") q = q.in("status", ["tried", "favorite"]);
+    if (statusFilter === "saved") q = q.eq("status", "saved");
+    else if (statusFilter === "tried") q = q.in("status", ["tried", "favorite"]);
     else if (statusFilter === "favorite") q = q.eq("status", "favorite");
     const { data } = await q;
     recipes = data ?? [];

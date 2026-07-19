@@ -51,7 +51,8 @@ export default async function RecipesPage({
   if (hasFilters && (recipeIds === null || recipeIds.length > 0)) {
     let dbq = supabase.from("recipes").select("*").order("title");
     if (recipeIds !== null) dbq = dbq.in("id", recipeIds);
-    if (statusFilter === "tried") dbq = dbq.in("status", ["tried", "favorite"]);
+    if (statusFilter === "saved") dbq = dbq.eq("status", "saved");
+    else if (statusFilter === "tried") dbq = dbq.in("status", ["tried", "favorite"]);
     else if (statusFilter === "favorite") dbq = dbq.eq("status", "favorite");
     const { data } = await dbq;
     recipes = data ?? [];

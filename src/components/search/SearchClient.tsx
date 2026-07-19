@@ -13,6 +13,15 @@ import {
   type RecipeSortKey,
 } from "@/lib/utils/recipe-sort";
 
+/** User-facing names for the status buckets ("" = no filter).
+ *  "Made" includes favorites; "Not Made" = status 'saved' (never cooked). */
+const statusOptions = [
+  { value: "", label: "All" },
+  { value: "saved", label: "Not Made" },
+  { value: "tried", label: "Made" },
+  { value: "favorite", label: "Favorites" },
+];
+
 type Props = {
   initialRecipes: Recipe[];
   allRecipes?: Recipe[];
@@ -103,10 +112,11 @@ export default function SearchClient({
     router.push(buildUrl(query, next));
   }
 
-  function toggleStatus(value: string) {
-    const next = pendingStatus === value ? "" : value;
-    setPendingStatus(next);
-    router.push(buildUrl(query, pendingTagIds, next));
+  // Single-select: tapping a pill sets it (All = ""). No toggle-off - the
+  // row always has exactly one active choice.
+  function setStatusFilter(value: string) {
+    setPendingStatus(value);
+    router.push(buildUrl(query, pendingTagIds, value));
   }
 
   const hasResults = initialRecipes.length > 0;
@@ -167,8 +177,19 @@ export default function SearchClient({
       </div>
 
       {/* Active filter chips */}
-      {activeTagNames.length > 0 && (
+      {(activeTagNames.length > 0 || !!initialStatus) && (
         <div className="mt-3 flex flex-wrap gap-1.5">
+          {initialStatus && (
+            <button
+              onClick={() => setStatusFilter("")}
+              className="flex items-center gap-1 rounded-full bg-accent-dark px-3 py-1 text-xs font-medium text-white"
+            >
+              {statusOptions.find((s) => s.value === initialStatus)?.label ?? initialStatus}
+              <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+          )}
           {initialTagIds.map((tagId, i) => (
             <button
               key={tagId}
@@ -326,34 +347,30 @@ export default function SearchClient({
 
             {/* Scrollable tag content */}
             <div className="flex-1 overflow-y-auto p-6 pb-0">
-              {/* Status filters */}
-              <div className="mb-5 flex flex-col gap-3">
-                {[
-                  { value: "tried", label: "Previously Prepared", activeColor: "bg-accent/30" },
-                  { value: "favorite", label: "Favorited", activeColor: "bg-amber-300/50" },
-                ].map(({ value, label, activeColor }) => {
-                  const selected = pendingStatus === value;
-                  return (
-                    <button
-                      key={value}
-                      onClick={() => toggleStatus(value)}
-                      className="flex w-full items-center justify-between"
-                    >
-                      <span className="text-sm font-medium text-foreground">{label}</span>
-                      <span
-                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                          selected ? activeColor : "bg-gray-200"
+              {/* Show: single-select pill row (exactly one always active).
+                  "Made" includes favorites; "Not Made" = never cooked. */}
+              <div className="mb-5">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+                  Show
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {statusOptions.map(({ value, label }) => {
+                    const selected = pendingStatus === value;
+                    return (
+                      <button
+                        key={value || "all"}
+                        onClick={() => setStatusFilter(value)}
+                        className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+                          selected
+                            ? "border-accent bg-accent text-white"
+                            : "border-border bg-white text-foreground hover:border-accent"
                         }`}
                       >
-                        <span
-                          className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${
-                            selected ? "translate-x-6" : "translate-x-1"
-                          }`}
-                        />
-                      </span>
-                    </button>
-                  );
-                })}
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {/* Tag categories */}

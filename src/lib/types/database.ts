@@ -64,7 +64,8 @@ export type Recipe = {
   status: "saved" | "tried" | "favorite";
   original_snapshot: OriginalSnapshot | null;
   last_cooked_at: string | null;
-  /** Times Cook Mode was entered - incremented by stamp_cooked() (018).
+  /** Times made: +1 per Cook Mode entry (stamp_cooked, 018); seeded to 1 when
+   *  a saved recipe is first marked tried (trigger, 019).
    *  Powers the "Most made" sort. */
   cook_count: number;
   /** "Current Lineup" membership - quick bucket of "recipes to make soon".

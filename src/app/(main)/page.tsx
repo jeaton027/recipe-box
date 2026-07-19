@@ -184,6 +184,8 @@ export default async function HomePage() {
             title="Try Something New"
             subtitle="Recipes you haven't tried yet"
             recipes={shuffled}
+            viewAllHref="/recipes?status=saved"
+            viewAllLabel="View all"
           />
         </>
       ) : (
