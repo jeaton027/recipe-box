@@ -8,7 +8,12 @@ import { useRouter } from "next/navigation";
  * query keeps it hidden in regular browsers, where the browser back
  * button already covers this.
  */
-export default function StandaloneBackButton() {
+export default function StandaloneBackButton({
+  className = "mb-3",
+}: {
+  /** Extra layout classes for the host context (default: block spacing). */
+  className?: string;
+}) {
   const router = useRouter();
 
   return (
@@ -22,7 +27,7 @@ export default function StandaloneBackButton() {
           router.push("/");
         }
       }}
-      className="mb-3 hidden items-center gap-1.5 text-sm text-muted print:!hidden [@media(display-mode:standalone)]:inline-flex"
+      className={`hidden items-center gap-1.5 text-sm text-muted print:!hidden [@media(display-mode:standalone)]:inline-flex ${className}`}
     >
       <svg
         className="h-5 w-5"

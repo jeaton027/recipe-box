@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useWakeLock } from "@/lib/hooks/useWakeLock";
 import CookNotesSheet from "@/components/cook/CookNotesSheet";
 
@@ -29,9 +29,22 @@ export default function CookHeader({
   recipeId,
   initialCookNotes,
 }: Props) {
+  const router = useRouter();
   const status = useWakeLock(true);
   const [dismissed, setDismissed] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
+
+  // Exit must go BACK in history, not push the recipe page as a new entry.
+  // A push left history as ...recipe → cook → recipe, so the browser back
+  // button on the recipe page returned the user to cook mode in a loop.
+  // backHref remains the fallback for direct/shared cook-mode links.
+  function handleExit() {
+    if (window.history.length > 1) {
+      router.back();
+    } else {
+      router.push(backHref);
+    }
+  }
 
   // If wake lock re-fails after user dismissed (e.g. browser released it
   // and re-acquisition on visibilitychange failed), surface the warning
@@ -46,8 +59,9 @@ export default function CookHeader({
   return (
     <>
       <div className="sticky top-0 z-40 flex items-center gap-3 border-b border-border bg-white/90 px-4 py-3 backdrop-blur-sm">
-        <Link
-          href={backHref}
+        <button
+          type="button"
+          onClick={handleExit}
           className="flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-muted transition-colors hover:bg-accent-light hover:text-foreground"
           aria-label="Exit Cook Mode"
         >
@@ -65,7 +79,7 @@ export default function CookHeader({
             />
           </svg>
           <span className="hidden sm:inline">Exit</span>
-        </Link>
+        </button>
         <h1 className="flex-1 truncate text-center font-heading text-base font-semibold sm:text-lg">
           {title}
         </h1>

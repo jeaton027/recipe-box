@@ -63,6 +63,19 @@ self.addEventListener("message", (event) => {
   }
 });
 
+/**
+ * fetch() with a deadline. With Wi-Fi down, iOS can leave requests hanging
+ * for 30-60s before failing; the offline fallbacks should kick in within
+ * seconds, not minutes.
+ */
+function fetchWithTimeout(request, ms) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  return fetch(request, { signal: controller.signal }).finally(() =>
+    clearTimeout(timer)
+  );
+}
+
 /** Drop oldest entries beyond `max` (Cache API keys are insertion-ordered). */
 async function trimCache(cacheName, max) {
   const cache = await caches.open(cacheName);
@@ -71,10 +84,28 @@ async function trimCache(cacheName, max) {
   await Promise.all(keys.slice(0, keys.length - max).map((key) => cache.delete(key)));
 }
 
+/**
+ * Next.js App Router client-side navigations don't use real page loads —
+ * they fetch an "RSC payload" (?_rsc=…). Offline, those fetches used to
+ * hang for ages and then do nothing. Answering quickly with a non-RSC
+ * response makes the router bail out to a full browser navigation, which
+ * handleNavigation() can then serve from cache.
+ */
+async function handleRsc(request) {
+  try {
+    return await fetchWithTimeout(request, 4000);
+  } catch {
+    return new Response("offline", {
+      status: 503,
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    });
+  }
+}
+
 async function handleNavigation(request) {
   const cache = await caches.open(PAGES);
   try {
-    const response = await fetch(request);
+    const response = await fetchWithTimeout(request, 5000);
     // Don't cache redirects: a logged-out session would otherwise store the
     // login page's HTML under every recipe URL it 302'd away from.
     if (response.ok && !response.redirected) {
@@ -119,6 +150,14 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(handleNavigation(request));
+    return;
+  }
+
+  if (
+    sameOrigin &&
+    (url.searchParams.has("_rsc") || request.headers.get("RSC") === "1")
+  ) {
+    event.respondWith(handleRsc(request));
     return;
   }
 

@@ -64,30 +64,29 @@ export default async function RecipeDetailPage({
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      <StandaloneBackButton />
+      {/* Sticky action bar: back (installed app only) on the left, save +
+          actions on the right. Stays pinned while scrolling long recipes. */}
+      <div className="sticky top-0 z-30 -mx-4 -mt-8 mb-4 flex items-center justify-between gap-2 border-b border-border bg-background/95 px-4 py-2 backdrop-blur-sm sm:-mx-6 sm:px-6 print:hidden">
+        <StandaloneBackButton className="" />
+        <div className="ml-auto flex items-center gap-2">
+          <SaveMenu
+            recipeId={recipe.id}
+            recipeTitle={recipe.title}
+            recipeThumbnail={recipe.thumbnail_url}
+            inLineup={!!recipe.in_lineup}
+          />
+          <RecipeActionsMenu
+            recipeId={recipe.id}
+            recipeSlug={recipe.slug}
+            recipeTitle={recipe.title}
+            familyId={recipe.family_id}
+            siblingIds={siblingVariations.map((s) => s.id)}
+          />
+        </div>
+      </div>
       {/* Header - desktop: side-by-side, mobile: stacked */}
       <div className="mb-4">
 		<div className="flex flex-col">
-			
-			{/* Top row: buttons aligned right */}
-			<div className="flex justify-end gap-2 print:hidden">
-				{/* Action buttons */}
-				<div className="flex items-center justify-end gap-2">
-					<SaveMenu
-						recipeId={recipe.id}
-						recipeTitle={recipe.title}
-						recipeThumbnail={recipe.thumbnail_url}
-						inLineup={!!recipe.in_lineup}
-					/>
-					<RecipeActionsMenu
-						recipeId={recipe.id}
-						recipeSlug={recipe.slug}
-						recipeTitle={recipe.title}
-						familyId={recipe.family_id}
-						siblingIds={siblingVariations.map((s) => s.id)}
-					/>
-				</div>
-			</div>
 
 			{/* Title + description */}
 			<div className="mt-4">
