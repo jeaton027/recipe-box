@@ -5,6 +5,7 @@ import RecipeGrid from "@/components/recipes/RecipeGrid";
 import DeleteCollectionButton from "./DeleteCollectionButton";
 import AddRecipeToCollectionButton from "@/components/collections/AddRecipeToCollectionButton";
 import type { Recipe } from "@/lib/types/database";
+import StandaloneBackButton from "@/components/pwa/StandaloneBackButton";
 
 export default async function CollectionDetailPage({
   params,
@@ -43,6 +44,7 @@ export default async function CollectionDetailPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <StandaloneBackButton />
       <div className="mb-6">
         <div className="flex items-start justify-between">
           <div>
@@ -77,7 +79,7 @@ export default async function CollectionDetailPage({
             <DeleteCollectionButton collectionId={id} />
           </div>
         </div>
-        {/* Mobile buttons — Delete left, Edit middle, Add Recipe right (thumb-friendly) */}
+        {/* Mobile buttons - Delete left, Edit middle, Add Recipe right (thumb-friendly) */}
         <div className="mt-4 flex items-center gap-2 sm:hidden">
           <DeleteCollectionButton collectionId={id} />
           <Link

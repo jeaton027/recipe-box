@@ -28,7 +28,7 @@ export default function CompareButton({
   const supabase = createClient();
   const [open, setOpen] = useState(false);
 
-  // Selection state — current recipe is always locked at position 0
+  // Selection state - current recipe is always locked at position 0
   const [traySlugs, setTraySlugs] = useState<string[]>([currentRecipeSlug]);
   // Map slug→recipe info for tray display
   const [trayInfo, setTrayInfo] = useState<

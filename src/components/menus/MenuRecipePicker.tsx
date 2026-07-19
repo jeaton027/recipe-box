@@ -18,7 +18,7 @@ const courseOptions: { label: string; value: CourseType }[] = [
 type Props = {
   open: boolean;
   onClose: () => void;
-  /** Recipe IDs already in this menu — excluded from picker. */
+  /** Recipe IDs already in this menu - excluded from picker. */
   excludeIds: Set<string>;
   /** Called with selected recipes + chosen course when user clicks Done. */
   onAdd: (recipes: Recipe[], course: CourseType) => void;

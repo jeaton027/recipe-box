@@ -15,7 +15,7 @@ type Props = {
 
 /**
  * Reusable centered-modal shell: backdrop, panel, header with title + close.
- * The panel is a vertical flex column — children get flex-1 overflow-y-auto naturally.
+ * The panel is a vertical flex column - children get flex-1 overflow-y-auto naturally.
  */
 export default function OverlayShell({
   open,

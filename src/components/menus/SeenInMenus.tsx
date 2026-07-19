@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { useOnMembershipsChanged } from "@/lib/hooks/use-recipe-memberships";
@@ -10,38 +10,44 @@ type Ref = { id: string; name: string };
 export default function SeenInMenus({ recipeId }: { recipeId: string }) {
   const [menus, setMenus] = useState<Ref[] | null>(null);
   const [collections, setCollections] = useState<Ref[] | null>(null);
-
-  const load = useCallback(async () => {
-    const supabase = createClient();
-    const [{ data: mr }, { data: cr }] = await Promise.all([
-      supabase
-        .from("menu_recipes")
-        .select("menu_id, menus(id, name)")
-        .eq("recipe_id", recipeId),
-      supabase
-        .from("collection_recipes")
-        .select("collection_id, collections(id, name)")
-        .eq("recipe_id", recipeId),
-    ]);
-    setMenus(
-      ((mr ?? [])
-        .map((d) => d.menus as unknown as Ref | null)
-        .filter(Boolean) as Ref[])
-    );
-    setCollections(
-      ((cr ?? [])
-        .map((d) => d.collections as unknown as Ref | null)
-        .filter(Boolean) as Ref[])
-    );
-  }, [recipeId]);
+  // Bumped by the memberships-changed subscription below; included in the
+  // fetch effect's deps so a bump triggers a re-fetch without us having to
+  // call setState directly from the effect body.
+  const [refetchKey, setRefetchKey] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      const supabase = createClient();
+      const [{ data: mr }, { data: cr }] = await Promise.all([
+        supabase
+          .from("menu_recipes")
+          .select("menu_id, menus(id, name)")
+          .eq("recipe_id", recipeId),
+        supabase
+          .from("collection_recipes")
+          .select("collection_id, collections(id, name)")
+          .eq("recipe_id", recipeId),
+      ]);
+      if (cancelled) return;
+      setMenus(
+        ((mr ?? [])
+          .map((d) => d.menus as unknown as Ref | null)
+          .filter(Boolean) as Ref[])
+      );
+      setCollections(
+        ((cr ?? [])
+          .map((d) => d.collections as unknown as Ref | null)
+          .filter(Boolean) as Ref[])
+      );
+    }
     load();
-  }, [load]);
+    return () => { cancelled = true; };
+  }, [recipeId, refetchKey]);
 
   // Re-fetch when SaveMenu pickers add/remove this recipe from a
   // menu or collection.
-  useOnMembershipsChanged(recipeId, load);
+  useOnMembershipsChanged(recipeId, () => setRefetchKey((k) => k + 1));
 
   const hasMenus = menus && menus.length > 0;
   const hasCollections = collections && collections.length > 0;

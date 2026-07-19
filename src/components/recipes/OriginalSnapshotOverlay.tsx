@@ -64,6 +64,7 @@ export default function OriginalSnapshotOverlay({
     url_import: "URL import",
     variation_copy: "variation copy",
     manual: "manual entry",
+    shared: "shared recipe",
   }[snapshot.source];
 
   return (

@@ -11,7 +11,7 @@ type Props = {
   onClose: () => void;
   /**
    * Optional commit callback. When provided, the picker is treated as
-   * "buffered" — the parent should manage a draft selection and commit
+   * "buffered" - the parent should manage a draft selection and commit
    * it on Done. The footer renders a [Done][Cancel] split instead of
    * the default single Done button. Done calls onConfirm; Cancel/X/
    * backdrop/Esc only call onClose. When omitted, current live-update
@@ -247,7 +247,7 @@ export default function TagPickerOverlay({
           )}
         </div>
 
-        {/* Footer — single Done for live-update callers (RecipeForm),
+        {/* Footer - single Done for live-update callers (RecipeForm),
             Done+Cancel split for buffered callers (InlineTagEditor on
             the detail page). The split lets the user back out of any
             tag changes they made in the picker without committing. */}

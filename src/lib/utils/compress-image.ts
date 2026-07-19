@@ -1,7 +1,7 @@
 /**
  * Client-side image compression.
  * Resizes to fit within maxDim and re-encodes as WebP.
- * Only applies to new uploads — existing images are untouched.
+ * Only applies to new uploads - existing images are untouched.
  */
 
 const MAX_DIM = 1200;

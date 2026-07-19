@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { Tag, TagCategory } from "@/lib/types/database";
 import { categoryLabels, categoryOrder } from "@/lib/utils/tag-helpers";
+import SharesSection from "@/components/shares/SharesSection";
 
 type Props = {
   email: string;
@@ -138,6 +139,9 @@ export default function ProfileClient({
         Profile
       </h1>
 
+      {/* Recipe sharing: inbox + sent (hidden when empty) */}
+      <SharesSection email={email} />
+
       {/* Account info */}
       <section className="mb-8 rounded-lg border border-border bg-white p-5">
         <h2 className="font-heading mb-3 text-lg font-semibold">Account</h2>
@@ -222,7 +226,7 @@ export default function ProfileClient({
         </div>
       </section>
 
-      {/* Menus — mobile access path (desktop uses nav bar) */}
+      {/* Menus - mobile access path (desktop uses nav bar) */}
       <section className="mb-8 rounded-lg border border-border bg-white p-5 md:hidden">
         <div className="flex items-center justify-between">
           <h2 className="font-heading text-lg font-semibold">Menus</h2>

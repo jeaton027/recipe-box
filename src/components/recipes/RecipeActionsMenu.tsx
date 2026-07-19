@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ManageVariationsOverlay from "@/components/recipes/ManageVariationsOverlay";
+import ShareRecipeOverlay from "@/components/recipes/ShareRecipeOverlay";
 
 type Props = {
   recipeId: string;
   recipeSlug: string;
+  recipeTitle: string;
   familyId: string | null;
   siblingIds: string[];
 };
@@ -23,6 +25,7 @@ type Props = {
 export default function RecipeActionsMenu({
   recipeId,
   recipeSlug,
+  recipeTitle,
   familyId,
   siblingIds,
 }: Props) {
@@ -31,6 +34,7 @@ export default function RecipeActionsMenu({
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [variationOpen, setVariationOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -129,6 +133,18 @@ export default function RecipeActionsMenu({
       ),
     },
     {
+      label: "Share Recipe",
+      onClick: () => {
+        setMenuOpen(false);
+        setShareOpen(true);
+      },
+      icon: (
+        <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z" />
+        </svg>
+      ),
+    },
+    {
       label: "Edit",
       onClick: handleEdit,
       icon: (
@@ -207,6 +223,12 @@ export default function RecipeActionsMenu({
         recipeId={recipeId}
         familyId={familyId}
         siblingIds={siblingIds}
+      />
+      <ShareRecipeOverlay
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        recipeId={recipeId}
+        recipeTitle={recipeTitle}
       />
     </>
   );

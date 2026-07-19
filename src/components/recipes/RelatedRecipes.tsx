@@ -11,57 +11,66 @@ const VISIBLE_BEFORE_SEE_ALL = 7;
 
 type Props = {
   recipeId: string;
+  /** Recipes already shown in the "Served with" section above - excluded
+   *  here so the same card never appears twice (served-with-spec.md §7). */
+  excludeIds?: Set<string>;
 };
 
-export default function RelatedRecipes({ recipeId }: Props) {
+export default function RelatedRecipes({ recipeId, excludeIds }: Props) {
   const [related, setRelated] = useState<RelatedRecipe[] | null>(null);
   const [overlayOpen, setOverlayOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
-  const load = useCallback(async () => {
-    const supabase = createClient();
-
-    const { data: myMenus } = await supabase
-      .from("menu_recipes")
-      .select("menu_id")
-      .eq("recipe_id", recipeId);
-
-    const menuIds = (myMenus ?? []).map((r) => r.menu_id);
-    if (menuIds.length === 0) {
-      setRelated([]);
-      return;
-    }
-
-    const { data: peers } = await supabase
-      .from("menu_recipes")
-      .select("recipe_id, recipes(id, slug, title, thumbnail_url)")
-      .in("menu_id", menuIds)
-      .neq("recipe_id", recipeId);
-
-    const counts = new Map<string, { recipe: RelatedRecipe; count: number }>();
-    for (const p of peers ?? []) {
-      const r = p.recipes as unknown as RelatedRecipe | null;
-      if (!r) continue;
-      const existing = counts.get(r.id);
-      if (existing) existing.count += 1;
-      else counts.set(r.id, { recipe: r, count: 1 });
-    }
-
-    const sorted = Array.from(counts.values())
-      .sort((a, b) => b.count - a.count || a.recipe.title.localeCompare(b.recipe.title))
-      .map((c) => c.recipe);
-
-    setRelated(sorted);
-  }, [recipeId]);
+  // Bumped by the memberships-changed subscription below; included in the
+  // fetch effect's deps so a bump triggers a re-fetch without us having to
+  // call setState directly from the effect body.
+  const [refetchKey, setRefetchKey] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      const supabase = createClient();
+
+      const { data: myMenus } = await supabase
+        .from("menu_recipes")
+        .select("menu_id")
+        .eq("recipe_id", recipeId);
+
+      const menuIds = (myMenus ?? []).map((r) => r.menu_id);
+      if (menuIds.length === 0) {
+        if (!cancelled) setRelated([]);
+        return;
+      }
+
+      const { data: peers } = await supabase
+        .from("menu_recipes")
+        .select("recipe_id, recipes(id, slug, title, thumbnail_url)")
+        .in("menu_id", menuIds)
+        .neq("recipe_id", recipeId);
+
+      const counts = new Map<string, { recipe: RelatedRecipe; count: number }>();
+      for (const p of peers ?? []) {
+        const r = p.recipes as unknown as RelatedRecipe | null;
+        if (!r) continue;
+        const existing = counts.get(r.id);
+        if (existing) existing.count += 1;
+        else counts.set(r.id, { recipe: r, count: 1 });
+      }
+
+      const sorted = Array.from(counts.values())
+        .sort((a, b) => b.count - a.count || a.recipe.title.localeCompare(b.recipe.title))
+        .map((c) => c.recipe);
+
+      if (!cancelled) setRelated(sorted);
+    }
     load();
-  }, [load]);
+    return () => { cancelled = true; };
+  }, [recipeId, refetchKey]);
 
   // Re-fetch when SaveMenu pickers add/remove this recipe from a menu.
-  useOnMembershipsChanged(recipeId, load);
+  useOnMembershipsChanged(recipeId, () => setRefetchKey((k) => k + 1));
 
   const updateScrollState = useCallback(() => {
     const el = scrollRef.current;
@@ -82,13 +91,19 @@ export default function RelatedRecipes({ recipeId }: Props) {
     el.scrollBy({ left: delta, behavior: "smooth" });
   }
 
-  const visibleInBar = useMemo(
-    () => (related ?? []).slice(0, VISIBLE_BEFORE_SEE_ALL),
-    [related]
+  // Drop anything the Served-with section already shows (dedupe rule).
+  const filtered = useMemo(
+    () => (related ?? []).filter((r) => !excludeIds?.has(r.id)),
+    [related, excludeIds]
   );
-  const hasMore = (related?.length ?? 0) > VISIBLE_BEFORE_SEE_ALL;
 
-  if (!related || related.length === 0) return null;
+  const visibleInBar = useMemo(
+    () => filtered.slice(0, VISIBLE_BEFORE_SEE_ALL),
+    [filtered]
+  );
+  const hasMore = filtered.length > VISIBLE_BEFORE_SEE_ALL;
+
+  if (related === null || filtered.length === 0) return null;
 
   return (
     <div className="print:hidden">
@@ -99,7 +114,7 @@ export default function RelatedRecipes({ recipeId }: Props) {
           className="font-heading text-xl font-semibold text-foreground transition-colors hover:text-accent"
         >
           Related
-          <span className="ml-2 text-sm font-normal text-muted">({related.length})</span>
+          <span className="ml-2 text-sm font-normal text-muted">({filtered.length})</span>
         </button>
       </div>
 
@@ -172,7 +187,7 @@ export default function RelatedRecipes({ recipeId }: Props) {
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
               </svg>
-              <span className="text-xs font-medium">See all ({related.length})</span>
+              <span className="text-xs font-medium">See all ({filtered.length})</span>
             </button>
           )}
         </div>
@@ -181,7 +196,7 @@ export default function RelatedRecipes({ recipeId }: Props) {
       <RelatedRecipesOverlay
         open={overlayOpen}
         onClose={() => setOverlayOpen(false)}
-        recipes={related}
+        recipes={filtered}
       />
     </div>
   );

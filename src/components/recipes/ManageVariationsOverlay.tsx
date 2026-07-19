@@ -25,7 +25,7 @@ type Props = {
  *   1. Create a copy (duplicates this recipe as a draft)
  *   2. Link an existing recipe (opens recipe picker)
  *   3. Import from URL (imports an external recipe as a variation)
- *   4. Remove as Variation — only when this recipe is in a family;
+ *   4. Remove as Variation - only when this recipe is in a family;
  *      detaches it from the family.
  */
 export default function ManageVariationsOverlay({
@@ -241,7 +241,7 @@ export default function ManageVariationsOverlay({
         // Current recipe is standalone. Three sub-cases:
         if (selectedFamilies.size > 1) {
           // Picked recipes from 2+ different families. Merging families
-          // isn't supported through this flow — bail with a clear error.
+          // isn't supported through this flow - bail with a clear error.
           alert(
             "Can't link recipes from different families. Pick variations from a single family, or pick only standalone recipes."
           );
@@ -251,7 +251,7 @@ export default function ManageVariationsOverlay({
           // Join the existing family of the picked recipe(s).
           fid = [...selectedFamilies][0];
         } else {
-          // All picks are standalone too — mint a new family for everyone.
+          // All picks are standalone too - mint a new family for everyone.
           fid = crypto.randomUUID();
         }
         // Assign the current recipe to whichever family we resolved.
@@ -288,7 +288,7 @@ export default function ManageVariationsOverlay({
     // excluded via excludeFromPicker).
     if (recipe.family_id === familyId) return false;
     // Different family. If the current recipe is itself standalone, allow
-    // picking — we'll join the target's family instead of creating a new
+    // picking - we'll join the target's family instead of creating a new
     // one. Only block when current recipe is in a different family
     // (we don't merge two existing families through this flow).
     if (!familyId) return false;

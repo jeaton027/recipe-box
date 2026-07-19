@@ -3,15 +3,15 @@
  * pre-fill the form with" pages and `RecipeForm`. There are two distinct
  * variants because the producers differ in what they have on hand:
  *
- *   • ImportedRecipePayload — produced by /api/import-recipe (URL scrape)
+ *   • ImportedRecipePayload - produced by /api/import-recipe (URL scrape)
  *     and /api/parse-recipe-text (pasted text / Instagram caption). The
  *     parsers return ingredients as *string* quantities (since they're
  *     reading "1 1/2 cups", "200-250g", etc.) and steps as plain strings.
  *
- *   • VariationRecipePayload — produced by ManageVariationsOverlay's
+ *   • VariationRecipePayload - produced by ManageVariationsOverlay's
  *     "Create a copy" flow. It clones an existing DB recipe, so it
- *     carries DB row shapes — ingredients with *numeric* quantities and
- *     steps as `{ instruction }` rows — plus extras the parsers can't
+ *     carries DB row shapes - ingredients with *numeric* quantities and
+ *     steps as `{ instruction }` rows - plus extras the parsers can't
  *     produce (tag_ids, thumbnail_url, gallery_images).
  *
  * RecipeForm's import/variation effects branch on `?source=` and read the
@@ -42,7 +42,7 @@ export type RecipeHandoffMeta = {
   source_url?: string | null;
   /**
    * If set, the form will lazily assign `family_id` to the source recipe
-   * on save — links a freshly-imported variation back to its sibling.
+   * on save - links a freshly-imported variation back to its sibling.
    */
   _variationSourceId?: string;
 };

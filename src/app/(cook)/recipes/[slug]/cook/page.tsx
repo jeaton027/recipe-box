@@ -4,11 +4,6 @@ import ServingsMultiplier from "@/components/recipes/ServingsMultiplier";
 import CookHeader from "@/components/cook/CookHeader";
 import StampLastCooked from "@/components/cook/StampLastCooked";
 
-// TODO (v2): Two-column sticky-ingredient layout for tablet landscape and
-// wide desktop. Ingredients pinned to the left column (always visible while
-// scrolling), steps flow down the right — classic cookbook spread. Single
-// column stays for phone portrait. See ROADMAP.md.
-
 export default async function CookModePage({
   params,
   searchParams,
@@ -50,6 +45,13 @@ export default async function CookModePage({
       .order("sort_order"),
   ]);
 
+  // The lg+ cookbook-spread layout only kicks in when there's something to
+  // pin on the left; recipes with neither ingredients nor bake info keep
+  // the single column at every width.
+  const hasSideColumn = Boolean(
+    (ingredients && ingredients.length > 0) || recipe.bake_time || recipe.bake_temp
+  );
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <CookHeader
@@ -59,13 +61,26 @@ export default async function CookModePage({
         initialCookNotes={recipe.cook_notes ?? ""}
       />
 
-      {/* Stamp last_cooked_at on mount — powers "Recently Made" */}
+      {/* Stamp last_cooked_at on mount - powers "Recently Made" */}
       <StampLastCooked recipeId={recipe.id} />
 
       {/* Cook-mode content: deliberately minimal. Upsized type, roomier
-          spacing, no decorative elements. */}
-      <div className="mx-auto w-full max-w-2xl flex-1 px-5 py-6 sm:px-6 sm:py-8">
-        {/* Bake info, if present — one of the few things you're actually
+          spacing, no decorative elements. On tablet landscape / desktop
+          (lg+) it becomes a cookbook spread: bake info + ingredients pinned
+          in a sticky left column, steps scrolling on the right. Phone
+          portrait keeps the single column. */}
+      <div
+        className={
+          hasSideColumn
+            ? "mx-auto w-full max-w-2xl flex-1 px-5 py-6 sm:px-6 sm:py-8 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] lg:items-start lg:gap-x-12"
+            : "mx-auto w-full max-w-2xl flex-1 px-5 py-6 sm:px-6 sm:py-8"
+        }
+      >
+        {hasSideColumn && (
+        // Sticky wrapper scrolls internally when an ingredient list is
+        // taller than the viewport.
+        <div className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-2">
+        {/* Bake info, if present - one of the few things you're actually
             checking while mid-cook */}
         {(recipe.bake_time || recipe.bake_temp) && (
           <div className="mb-6 rounded-lg bg-accent-light/60 px-4 py-3 text-center text-base font-medium text-accent-dark">
@@ -88,7 +103,7 @@ export default async function CookModePage({
           </div>
         )}
 
-        {/* Ingredients with multiplier — upsized via the wrapper below */}
+        {/* Ingredients with multiplier - upsized via the wrapper below */}
         {ingredients && ingredients.length > 0 && (
           <section className="[&_li]:text-base [&_li]:leading-relaxed sm:[&_li]:text-lg">
             <ServingsMultiplier
@@ -100,10 +115,13 @@ export default async function CookModePage({
             />
           </section>
         )}
+        </div>
+        )}
 
+        <div>
         {/* Steps */}
         {steps && steps.length > 0 && (
-          <section className="mt-10">
+          <section className={hasSideColumn ? "mt-10 lg:mt-0" : "mt-10"}>
             <h2 className="font-heading mb-5 text-2xl font-semibold">Steps</h2>
             <ol className="space-y-6">
               {(() => {
@@ -148,6 +166,7 @@ export default async function CookModePage({
             </div>
           </section>
         )}
+        </div>
       </div>
 
       {/* Bottom buffer: lets the last piece of information scroll up to

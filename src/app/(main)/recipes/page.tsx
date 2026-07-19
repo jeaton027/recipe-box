@@ -1,14 +1,15 @@
 import { createClient } from "@/lib/supabase/server";
 import SearchClient from "@/components/search/SearchClient";
 import { searchRecipeIds } from "@/lib/utils/search-recipes";
+import { isRecipeSortKey } from "@/lib/utils/recipe-sort";
 import type { Recipe } from "@/lib/types/database";
 
 export default async function RecipesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; tags?: string; status?: string }>;
+  searchParams: Promise<{ q?: string; tags?: string; status?: string; sort?: string }>;
 }) {
-  const { q, tags: tagsParam, status: statusParam } = await searchParams;
+  const { q, tags: tagsParam, status: statusParam, sort: sortParam } = await searchParams;
   const query = q?.trim() ?? "";
   const selectedTagIds = tagsParam ? tagsParam.split(",").filter(Boolean) : [];
   const statusFilter = statusParam ?? "";
@@ -80,6 +81,7 @@ export default async function RecipesPage({
       initialQuery={query}
       initialTagIds={selectedTagIds}
       initialStatus={statusFilter}
+      initialSort={isRecipeSortKey(sortParam) ? sortParam : undefined}
       pageTitle="Recipes"
       basePath="/recipes"
     />

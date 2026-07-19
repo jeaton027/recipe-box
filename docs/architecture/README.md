@@ -12,10 +12,10 @@ Five CSVs, openable in Excel / Google Sheets / Numbers. Each one answers a diffe
 
 ## Conventions to know before reading
 
-- **Route groups**: folders wrapped in parens — `(main)` and `(cook)` — do NOT appear in URLs. They just scope which `layout.tsx` applies.
+- **Route groups**: folders wrapped in parens - `(main)` and `(cook)` - do NOT appear in URLs. They just scope which `layout.tsx` applies.
   - `(main)` → has Navbar, Footer, MobileNav (everyday pages)
   - `(cook)` → bare-bones full-bleed (Cook Mode only)
-- **Root layout**: `src/app/layout.tsx` — applies to *every* page; just fonts + `<html><body>` + globals.css.
+- **Root layout**: `src/app/layout.tsx` - applies to *every* page; just fonts + `<html><body>` + globals.css.
 - **Server vs client**: files with `"use client"` at the top run in the browser. Everything else is a React Server Component.
 - **Styling**: Tailwind v4 + design tokens defined inline in `src/app/globals.css` (colors `--color-accent`, `--color-accent-light`, etc., fonts `--font-heading`, `--font-body`).
 - **Data layer**: all DB calls go through `src/lib/supabase/{server,client}.ts`. Middleware refreshes the session on every request.
@@ -28,4 +28,4 @@ Five CSVs, openable in Excel / Google Sheets / Numbers. Each one answers a diffe
 
 ## Regenerating
 
-If you add a route or rename a component, these CSVs drift. They're hand-maintained — update the affected row(s) in the relevant CSV in the same PR.
+If you add a route or rename a component, these CSVs drift. They're hand-maintained - update the affected row(s) in the relevant CSV in the same PR.

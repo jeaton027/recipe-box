@@ -12,7 +12,7 @@ type Props = {
 
 /**
  * Bottom sheet for editing Cook's Notes from inside Cook Mode. Slides
- * up to ~55% screen height so the recipe steps remain visible above —
+ * up to ~55% screen height so the recipe steps remain visible above -
  * the user can read step 4 and type "double the salt next time" at the
  * same time.
  *
@@ -51,7 +51,7 @@ export default function CookNotesSheet({
         onClick={onClose}
       />
 
-      {/* Sheet — bottom-anchored, ~55vh, slides up */}
+      {/* Sheet - bottom-anchored, ~55vh, slides up */}
       <div
         className="fixed inset-x-0 bottom-0 z-50 flex h-[55vh] flex-col overflow-hidden rounded-t-2xl bg-[#fbf6ec] shadow-[0_-8px_24px_rgba(0,0,0,0.15)]"
       >
@@ -84,7 +84,7 @@ export default function CookNotesSheet({
             grid and the text share a coordinate system (no offset
             mismatch from container padding). Stride = 28px = the text's
             line-height. The 1px rule sits at the bottom of each
-            line-box, right between two lines of text — classic notebook
+            line-box, right between two lines of text - classic notebook
             feel. The container handles horizontal padding only; the
             textarea's own padding is zeroed so the first line aligns
             with y=0 of the rule cycle. */}

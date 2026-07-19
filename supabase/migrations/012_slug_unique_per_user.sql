@@ -1,5 +1,5 @@
 -- The original recipes_slug_unique index enforced a global UNIQUE(slug),
--- which prevents two users from ever having a recipe with the same slug —
+-- which prevents two users from ever having a recipe with the same slug -
 -- a problem for multi-user accounts (e.g. the demo account cloning real
 -- data). Replace it with a composite UNIQUE(user_id, slug): slugs only
 -- need to be unique within a single user's recipes. RLS already scopes

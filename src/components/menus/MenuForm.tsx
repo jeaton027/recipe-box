@@ -282,7 +282,7 @@ export default function MenuForm({ menu, initialEntries = [] }: Props) {
                             </svg>
                           </div>
                         )}
-                        {/* Remove button — always visible in form */}
+                        {/* Remove button - always visible in form */}
                         <button
                           type="button"
                           onClick={() => handleRemoveRecipe(entry.recipe.id)}

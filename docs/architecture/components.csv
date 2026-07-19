@@ -34,7 +34,7 @@ src/components/collections/AddRecipeToCollectionButton.tsx,collections,client,"O
 src/components/menus/MenuCard.tsx,menus,server,"Menu tile: name, cover, recipe count","/menus"
 src/components/menus/MenuForm.tsx,menus,client,"Create/edit menu with course assignment and drag-reorder","/menus/new, /menus/[id]/edit"
 src/components/menus/MenuRecipePicker.tsx,menus,client,"Recipe picker with course selector","MenuForm"
-src/components/menus/AddToMenuButton.tsx,menus,client,"Adds a recipe to a menu from the recipe detail page","(reserved — see RecipeActionsMenu)"
+src/components/menus/AddToMenuButton.tsx,menus,client,"Adds a recipe to a menu from the recipe detail page","(reserved - see RecipeActionsMenu)"
 src/components/menus/SeenInMenus.tsx,menus,server,"Shows menus that contain this recipe","/recipes/[slug]"
 src/components/shared/OverlayShell.tsx,shared,client,"Full-screen overlay wrapper (backdrop + close button + body-scroll lock)","all *Overlay components"
 src/components/shared/ItemPickerOverlay.tsx,shared,client,"Generic searchable list picker","AddToCollectionButton, AddToMenuButton"

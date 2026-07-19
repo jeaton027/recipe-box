@@ -4,7 +4,7 @@
 -- a true capture of the source. That's the best we can do retroactively.
 --
 -- captured_at uses created_at (not now()) so the UI shows a date that matches
--- when the user actually saved the recipe — reads better than "Locked today".
+-- when the user actually saved the recipe - reads better than "Locked today".
 --
 -- source is inferred: recipes with a source_url are marked 'url_import';
 -- the rest are 'manual'. We don't have enough info to distinguish variation

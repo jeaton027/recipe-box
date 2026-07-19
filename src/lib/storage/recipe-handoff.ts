@@ -14,7 +14,7 @@
  *
  * Payload types live in @/lib/types/recipe-handoff so both producer and
  * consumer reference the same field declarations. There are two
- * variants — see that file for the rationale.
+ * variants - see that file for the rationale.
  */
 
 import type {

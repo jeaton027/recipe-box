@@ -91,7 +91,7 @@ export default function ServingsMultiplier({
           )}
         </div>
 
-        {/* Pill selector — hidden in print; whatever scale the user
+        {/* Pill selector - hidden in print; whatever scale the user
             had selected stays applied to the rendered ingredient
             quantities below. */}
         <div className="flex items-center rounded-full border border-border text-xs print:hidden">

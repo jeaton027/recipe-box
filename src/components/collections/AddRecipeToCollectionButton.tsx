@@ -29,7 +29,7 @@ export default function AddRecipeToCollectionButton({
     load();
   }, [open, collectionId, supabase]);
 
-  // Optimistic toggle — writes to DB immediately on each click
+  // Optimistic toggle - writes to DB immediately on each click
   async function handleToggle(recipe: Recipe) {
     const wasMember = memberIds.has(recipe.id);
 

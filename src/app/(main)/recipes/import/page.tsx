@@ -1,11 +1,14 @@
-// server component shell
 "use client";
 
-import { useRouter } from "next/navigation";
+import { Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import ImportForm from "@/components/recipes/ImportForm";
 
-export default function ImportPage() {
+function ImportPageContent() {
   const router = useRouter();
+  // ?url= comes from the iOS share-sheet Shortcut (see /install) - prefill
+  // and start the import so sharing feels like the Android app's flow.
+  const sharedUrl = useSearchParams().get("url") ?? "";
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
@@ -26,7 +29,16 @@ export default function ImportPage() {
           Manually enter recipe details.
         </p>
       </div>
-      <ImportForm />
+      <ImportForm initialUrl={sharedUrl} autoStart={Boolean(sharedUrl)} />
     </div>
+  );
+}
+
+export default function ImportPage() {
+  // useSearchParams requires a Suspense boundary for prerendering.
+  return (
+    <Suspense fallback={null}>
+      <ImportPageContent />
+    </Suspense>
   );
 }

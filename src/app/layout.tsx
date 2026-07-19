@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
+import PWARegister from "@/components/pwa/PWARegister";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -17,7 +18,24 @@ const sourceSans = Source_Sans_3({
 export const metadata: Metadata = {
   title: "Recipe Box",
   description:
-    "Your personal recipe collection — gathered from the web, Instagram, and your own kitchen.",
+    "Your personal recipe collection - gathered from the web, Instagram, and your own kitchen.",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/favicon-32.png",
+    apple: "/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Recipe Box",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fafaf8",
+  // viewport-fit=cover lets the bottom nav extend under the home indicator
+  // on notched iPhones (padded back via env(safe-area-inset-bottom)).
+  viewportFit: "cover",
 };
 
 /**
@@ -35,7 +53,10 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${sourceSans.variable} h-full`}
     >
-      <body className="min-h-full antialiased">{children}</body>
+      <body className="min-h-full antialiased">
+        <PWARegister />
+        {children}
+      </body>
     </html>
   );
 }

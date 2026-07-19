@@ -43,7 +43,7 @@ export default function CompareLayout({ recipes }: { recipes: CompareData[] }) {
 
   return (
     <>
-      {/* Mobile — not supported */}
+      {/* Mobile - not supported */}
       <div className="mx-auto block max-w-md px-4 py-16 text-center sm:hidden">
         <h1 className="font-heading text-2xl font-bold">Compare recipes</h1>
         <p className="mt-3 text-muted">
@@ -132,7 +132,7 @@ export default function CompareLayout({ recipes }: { recipes: CompareData[] }) {
           ))}
         </div>
 
-        {/* Ingredients band — aligned rows */}
+        {/* Ingredients band - aligned rows */}
         <section className="mb-8 border-t border-border pt-6">
           <h3 className="font-heading mb-3 text-lg font-semibold">Ingredients</h3>
 
@@ -239,7 +239,7 @@ export default function CompareLayout({ recipes }: { recipes: CompareData[] }) {
           </div>
         </section>
 
-        {/* Steps — independent columns, start-aligned */}
+        {/* Steps - independent columns, start-aligned */}
         <section className="mb-8 border-t border-border pt-6">
           <h3 className="font-heading mb-3 text-lg font-semibold">Steps</h3>
           <div className="grid grid-cols-2 gap-6">
@@ -289,7 +289,7 @@ export default function CompareLayout({ recipes }: { recipes: CompareData[] }) {
           </div>
         </section>
 
-        {/* Notes — independent columns */}
+        {/* Notes - independent columns */}
         {anyNotes && (
           <section className="mb-8 border-t border-border pt-6">
             <h3 className="font-heading mb-3 text-lg font-semibold">Notes</h3>

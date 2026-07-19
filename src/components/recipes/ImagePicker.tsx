@@ -82,7 +82,7 @@ export default function ImagePicker({
                 <img src={url} alt="" className="h-full w-full object-cover" />
               </button>
 
-              {/* Delete mode: red X — Normal mode: star */}
+              {/* Delete mode: red X - Normal mode: star */}
               {deleteMode ? (
                 <button
                   type="button"
@@ -131,7 +131,7 @@ export default function ImagePicker({
           );
         })}
 
-        {/* Import image button — always last, hidden in delete mode */}
+        {/* Import image button - always last, hidden in delete mode */}
         {!deleteMode && (
           <div className="relative shrink-0">
             <button

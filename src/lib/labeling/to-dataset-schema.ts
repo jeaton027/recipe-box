@@ -192,7 +192,7 @@ export function toDatasetSchema(input: RecipeBoxParserOutput): DatasetExpected {
 /**
  * Reconstruct a clean plain-text representation of a parsed recipe.
  * Used as the `input` field of dataset entries when the source was a URL
- * import (i.e., we never had raw text in the first place — JSON-LD gave
+ * import (i.e., we never had raw text in the first place - JSON-LD gave
  * us structured fields directly). Format mirrors what users would
  * typically paste into the parse-text endpoint.
  */

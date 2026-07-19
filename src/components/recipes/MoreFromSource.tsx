@@ -74,7 +74,7 @@ export default function MoreFromSource({ sourceHostname, currentRecipeId }: Prop
 
   return (
     <>
-      {/* Pill toggle — rendered inline next to the source URL */}
+      {/* Pill toggle - rendered inline next to the source URL */}
       <button
         type="button"
         onClick={handleToggle}
@@ -92,7 +92,7 @@ export default function MoreFromSource({ sourceHostname, currentRecipeId }: Prop
         </svg>
       </button>
 
-      {/* Horizontal scroll row — full width below the source line */}
+      {/* Horizontal scroll row - full width below the source line */}
       {open && (
         <div ref={scrollRef} className="mt-3 w-full">
           <div className="flex gap-3 overflow-x-auto pb-2">

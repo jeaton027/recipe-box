@@ -11,7 +11,7 @@ type Props = {
 /**
  * Cook's Notes section on the recipe detail page. Sits between Notes
  * (recipe-author tips) and Related. Distinct in label and styling from
- * Notes — but stays in the page's overall theme (no notebook treatment
+ * Notes - but stays in the page's overall theme (no notebook treatment
  * here; that's reserved for Cook Mode).
  *
  * Click-to-edit: collapsed view shows the rendered text; clicking
@@ -61,7 +61,7 @@ export default function CookNotesSection({ recipeId, initial }: Props) {
           onClick={() => setEditing(true)}
           className="block w-full rounded-lg border border-dashed border-border bg-white px-4 py-3 text-left text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
         >
-          Add a note — adjustments, lessons, things to try next time…
+          Add a note - adjustments, lessons, things to try next time…
         </button>
       )}
     </section>

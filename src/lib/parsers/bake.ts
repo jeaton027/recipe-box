@@ -5,16 +5,16 @@
  * has been split into steps). Same regexes; one place to fix bugs.
  *
  * Temp triggers (any of):
- *   • "preheat (the) (oven) to N"      — "Preheat the oven to 350°F"
- *   • "heat (the) oven to N"           — "and heat oven to 375°"
- *   • "(convection) (bake|roast) at N" — "Convection bake at 400°", "Roast at 425°F"
- * Unit letter (F/C) is optional. When absent we default to "F" — the
+ *   • "preheat (the) (oven) to N"      - "Preheat the oven to 350°F"
+ *   • "heat (the) oven to N"           - "and heat oven to 375°"
+ *   • "(convection) (bake|roast) at N" - "Convection bake at 400°", "Roast at 425°F"
+ * Unit letter (F/C) is optional. When absent we default to "F" - the
  * alternative is missing the temp entirely, and the form has a one-click
  * F⇄C convert toggle if the guess is wrong.
  *
  * Time triggers (any of):
- *   • "(bake|roast) ... for N (range) min/hr"   — classic phrasing
- *   • "(bake|roast) ... , N (range) min/hr"     — comma-separated, e.g.
+ *   • "(bake|roast) ... for N (range) min/hr"   - classic phrasing
+ *   • "(bake|roast) ... , N (range) min/hr"     - comma-separated, e.g.
  *     "Bake tart until set, 15–18 minutes."
  * Optional filler word allowed between the connector and the number
  * ("for about 20 minutes", "for approximately 1 hour").

@@ -24,7 +24,7 @@ export default function ViewOriginalTrigger({ snapshot }: Props) {
         type="button"
         onClick={() => setOpen(true)}
         className="flex items-center gap-1.5 text-sm text-muted underline-offset-2 transition-colors hover:text-accent-dark hover:underline"
-        title="View the original version — a read-only snapshot captured when this recipe was created."
+        title="View the original version - a read-only snapshot captured when this recipe was created."
       >
         <svg
           className="h-3.5 w-3.5"

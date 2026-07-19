@@ -1,11 +1,17 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useMemo, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import RecipeGrid from "@/components/recipes/RecipeGrid";
 import RecipeListItem from "@/components/browse/RecipeListItem";
 import type { Recipe, Tag, TagCategory } from "@/lib/types/database";
 import { categoryLabels, categoryOrder } from "@/lib/utils/tag-helpers";
+import {
+  DEFAULT_SORT,
+  sortOptions,
+  sortRecipes,
+  type RecipeSortKey,
+} from "@/lib/utils/recipe-sort";
 
 type Props = {
   initialRecipes: Recipe[];
@@ -14,6 +20,8 @@ type Props = {
   initialQuery: string;
   initialTagIds: string[];
   initialStatus?: string;
+  /** Initial sort order, usually from the ?sort= URL param (deep links). */
+  initialSort?: RecipeSortKey;
   pageTitle?: string;
   basePath?: string;
 };
@@ -25,6 +33,7 @@ export default function SearchClient({
   initialQuery,
   initialTagIds,
   initialStatus = "",
+  initialSort,
   pageTitle = "Search",
   basePath = "/search",
 }: Props) {
@@ -36,6 +45,21 @@ export default function SearchClient({
   const [pendingTagIds, setPendingTagIds] = useState<string[]>(initialTagIds);
   const [pendingStatus, setPendingStatus] = useState(initialStatus);
   const [isListView, setIsListView] = useState(false);
+  // null = user hasn't chosen a sort. Search results then keep the server's
+  // relevance order (title matches first); the browse list falls back to
+  // DEFAULT_SORT. Sorting is client-side - all rows are already loaded.
+  const [sortKey, setSortKey] = useState<RecipeSortKey | null>(
+    initialSort ?? null
+  );
+
+  const sortedResults = useMemo(
+    () => (sortKey ? sortRecipes(initialRecipes, sortKey) : initialRecipes),
+    [initialRecipes, sortKey]
+  );
+  const sortedAll = useMemo(
+    () => sortRecipes(allRecipes, sortKey ?? DEFAULT_SORT),
+    [allRecipes, sortKey]
+  );
 
   const tagsByCategory = allTags.reduce(
     (acc, tag) => {
@@ -183,6 +207,19 @@ export default function SearchClient({
             <span />
           )}
           {(hasResults || (!hasSearch && allRecipes.length > 0)) && (
+            <div className="flex items-center gap-2">
+            <select
+              value={sortKey ?? DEFAULT_SORT}
+              onChange={(e) => setSortKey(e.target.value as RecipeSortKey)}
+              aria-label="Sort recipes"
+              className="rounded-lg border border-border bg-white px-2.5 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
+            >
+              {sortOptions.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
             <div className="flex items-center gap-1 rounded-lg border border-border p-1">
               <button
                 onClick={() => setIsListView(false)}
@@ -207,6 +244,7 @@ export default function SearchClient({
                 </svg>
               </button>
             </div>
+            </div>
           )}
         </div>
       )}
@@ -216,12 +254,12 @@ export default function SearchClient({
         <div className="mt-4">
           {isListView ? (
             <div className="space-y-2">
-              {initialRecipes.map((recipe) => (
+              {sortedResults.map((recipe) => (
                 <RecipeListItem key={recipe.id} recipe={recipe} />
               ))}
             </div>
           ) : (
-            <RecipeGrid recipes={initialRecipes} />
+            <RecipeGrid recipes={sortedResults} />
           )}
         </div>
       )}
@@ -239,12 +277,12 @@ export default function SearchClient({
           </div>
           {isListView ? (
             <div className="space-y-2">
-              {allRecipes.map((recipe) => (
+              {sortedAll.map((recipe) => (
                 <RecipeListItem key={recipe.id} recipe={recipe} />
               ))}
             </div>
           ) : (
-            <RecipeGrid recipes={allRecipes} />
+            <RecipeGrid recipes={sortedAll} />
           )}
         </div>
       )}

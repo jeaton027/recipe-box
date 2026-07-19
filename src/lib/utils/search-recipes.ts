@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 /**
  * Multi-word search: splits query into individual words, finds recipes
  * where ALL words appear (in title, ingredient names, or tag names).
- * Each word can match in a different field — e.g. "philly rolls" matches
+ * Each word can match in a different field - e.g. "philly rolls" matches
  * a recipe titled "Philly Style Rolls" because "philly" is in the title
  * AND "rolls" is in the title.
  *

@@ -13,7 +13,7 @@ export type OriginalSnapshotStep = {
 
 export type OriginalSnapshot = {
   captured_at: string; // ISO timestamp
-  source: "url_import" | "variation_copy" | "manual";
+  source: "url_import" | "variation_copy" | "manual" | "shared";
   source_url: string | null;
   title: string;
   description: string | null;
@@ -64,11 +64,17 @@ export type Recipe = {
   status: "saved" | "tried" | "favorite";
   original_snapshot: OriginalSnapshot | null;
   last_cooked_at: string | null;
-  /** "Current Lineup" membership — quick bucket of "recipes to make soon".
+  /** Times Cook Mode was entered - incremented by stamp_cooked() (018).
+   *  Powers the "Most made" sort. */
+  cook_count: number;
+  /** "Current Lineup" membership - quick bucket of "recipes to make soon".
    *  Toggled via SaveMenu. Auto-cleared on Cook Mode entry so the lineup
    *  self-empties as recipes get made. Surfaces in a dedicated row on
    *  the homepage. */
   in_lineup: boolean;
+  /** Attribution when this recipe arrived via a share (sender email + when). */
+  shared_from: string | null;
+  shared_at: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -136,6 +142,39 @@ export type CollectionRecipe = {
   collection_id: string;
   recipe_id: string;
   sort_order: number;
+};
+
+/** "Served with" serving group - recipes that together form one plate/dish.
+ *  See docs/served-with-spec.md. Roles live on the junction; the "served
+ *  with" links are derived at read time by lib/served-with.ts. */
+export type ServingGroup = {
+  id: string;
+  user_id: string;
+  name: string | null;
+  anchor_visibility: "mutual" | "leaves_to_anchor" | "anchor_to_leaves";
+  created_at: string;
+  updated_at: string;
+};
+
+export type ServingGroupRecipe = {
+  group_id: string;
+  recipe_id: string;
+  is_anchor: boolean;
+  sort_order: number;
+};
+
+/** A recipe share between users - frozen payload snapshot, copy-not-sync.
+ *  See README "Recipe Sharing" and lib/recipe-sharing.ts. */
+export type RecipeShare = {
+  id: string;
+  from_user_id: string;
+  from_email: string;
+  to_email: string;
+  payload: unknown; // SharePayload (versioned) - typed in lib/recipe-sharing.ts
+  message: string | null;
+  status: "pending" | "accepted" | "declined";
+  created_at: string;
+  responded_at: string | null;
 };
 
 // Composite types for queries

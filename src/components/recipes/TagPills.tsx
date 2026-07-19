@@ -41,7 +41,7 @@ export default function TagPills({ tags, trailing }: Props) {
   const [expanded, setExpanded] = useState(false);
 
   // When `trailing` is present we still render the row even with zero
-  // tags — the trailing slot becomes the only thing visible (e.g. the
+  // tags - the trailing slot becomes the only thing visible (e.g. the
   // empty-state "+ Add tag" pill).
   if (tags.length === 0 && !trailing) return null;
 

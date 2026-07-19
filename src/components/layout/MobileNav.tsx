@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import PendingSharesDot from "@/components/shares/PendingSharesDot";
 
 const navItems = [
   {
@@ -85,7 +86,7 @@ export default function MobileNav() {
 
   return (
     <>
-      {/* Search overlay — slides up from bottom nav */}
+      {/* Search overlay - slides up from bottom nav */}
       {searchOpen && (
         <div className="fixed inset-0 z-40 md:hidden" onClick={() => { setSearchOpen(false); setQuery(""); }}>
           <div className="absolute bottom-16 left-0 right-0 border-t border-border bg-white p-3 shadow-lg" onClick={(e) => e.stopPropagation()}>
@@ -144,7 +145,14 @@ export default function MobileNav() {
                 }`}
                 onClick={() => { setSearchOpen(false); setQuery(""); }}
               >
-                {item.icon}
+                {item.href === "/profile" ? (
+                  <span className="relative">
+                    {item.icon}
+                    <PendingSharesDot />
+                  </span>
+                ) : (
+                  item.icon
+                )}
                 <span>{item.label}</span>
               </Link>
             );

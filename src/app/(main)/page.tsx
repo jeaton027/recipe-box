@@ -42,7 +42,7 @@ export default async function HomePage() {
           .eq("tag_id", pickedTag.id)
       : Promise.resolve({ data: [] as { recipe_id: string }[] }),
 
-    // 2. Current Lineup — recipes the user has explicitly bookmarked
+    // 2. Current Lineup - recipes the user has explicitly bookmarked
     // as "to make soon" via SaveMenu. Auto-clears when Cook Mode is
     // entered so this list shrinks as recipes get made.
     supabase
@@ -52,7 +52,7 @@ export default async function HomePage() {
       .order("updated_at", { ascending: false })
       .limit(12),
 
-    // 3. Recently made — recipes the user actually entered Cook Mode for.
+    // 3. Recently made - recipes the user actually entered Cook Mode for.
     // Implicit signal (stamped on cook-mode entry) rather than a curated
     // status bookmark. See src/components/cook/StampLastCooked.tsx.
     supabase
@@ -153,7 +153,7 @@ export default async function HomePage() {
             recipes={seasonalRecipes}
           />
 
-          {/* 2. Current Lineup — only render if the user has any. Skip the
+          {/* 2. Current Lineup - only render if the user has any. Skip the
               empty-state placeholder on web; the section is just absent
               when there's nothing to make soon. */}
           {lineupRecipes.length > 0 && (
@@ -175,7 +175,7 @@ export default async function HomePage() {
           <HomeSection
             title="Recently Added"
             recipes={recentRecipes}
-            viewAllHref="/recipes"
+            viewAllHref="/recipes?sort=recent"
             viewAllLabel="View all"
           />
 

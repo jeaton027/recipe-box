@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { setImportedRecipe } from "@/lib/storage/recipe-handoff";
 import type { ImportedRecipePayload } from "@/lib/types/recipe-handoff";
@@ -16,9 +16,17 @@ function isInstagramUrl(url: string): boolean {
   }
 }
 
-export default function ImportForm() {
+export default function ImportForm({
+  initialUrl = "",
+  autoStart = false,
+}: {
+  /** Prefill from ?url= - how the iOS share-sheet Shortcut lands here. */
+  initialUrl?: string;
+  /** Kick off the import immediately (skipped for Instagram, which needs a pasted caption). */
+  autoStart?: boolean;
+} = {}) {
   const [mode, setMode] = useState<Mode>("url");
-  const [url, setUrl] = useState("");
+  const [url, setUrl] = useState(initialUrl);
   const [pasteText, setPasteText] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +62,7 @@ export default function ImportForm() {
           setIgAuthor(data.author_name ?? null);
         }
       } catch {
-        // silently fail — thumbnail is optional
+        // silently fail - thumbnail is optional
       } finally {
         if (!cancelled) setIgFetching(false);
       }
@@ -62,6 +70,17 @@ export default function ImportForm() {
 
     return () => { cancelled = true; clearTimeout(timer); };
   }, [url, isIG]);
+
+  // Auto-run once when arriving via the share Shortcut. Instagram URLs only
+  // prefill (the user still has to paste the caption text).
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!autoStart || autoStarted.current) return;
+    if (!initialUrl.trim() || isInstagramUrl(initialUrl)) return;
+    autoStarted.current = true;
+    handleUrlImport();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function handleUrlImport() {
     setError(null);

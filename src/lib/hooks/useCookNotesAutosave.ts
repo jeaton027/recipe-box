@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/client";
  * Usage:
  *   const { value, setValue } = useCookNotesAutosave(recipeId, initial);
  *
- * No save indicator is surfaced to the UI — the user explicitly didn't
+ * No save indicator is surfaced to the UI - the user explicitly didn't
  * want save toasts. Errors land in the console and the local state is
  * preserved so the user can keep typing; the next successful save flushes.
  *
@@ -64,7 +64,7 @@ export function useCookNotesAutosave(recipeId: string, initial: string) {
   const lastSavedRef = useRef(initial);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // The supabase client is stable per render — keep a single instance.
+  // The supabase client is stable per render - keep a single instance.
   const supabaseRef = useRef<ReturnType<typeof createClient> | null>(null);
   if (supabaseRef.current === null) supabaseRef.current = createClient();
 
@@ -105,7 +105,7 @@ export function useCookNotesAutosave(recipeId: string, initial: string) {
       if (timerRef.current) clearTimeout(timerRef.current);
       // Read latest from the closure's last setValue invocation by
       // pulling current state via a microtask read against the ref.
-      // We can't read state directly here — so we rely on the timer
+      // We can't read state directly here - so we rely on the timer
       // having fired or the next-mount recovering. Simpler: store the
       // most recent value in a ref each time setValue runs.
     };

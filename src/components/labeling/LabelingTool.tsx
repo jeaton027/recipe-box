@@ -17,7 +17,7 @@ const BUCKETS = [
   {
     value: "multi_section",
     label: "Multi-section",
-    desc: "Cake + frosting, dough + filling — multiple For the X dividers",
+    desc: "Cake + frosting, dough + filling - multiple For the X dividers",
   },
   {
     value: "instagram_caption",
@@ -65,7 +65,7 @@ export default function LabelingTool() {
     setError(null);
     setSuccess(null);
     if (!bucket) {
-      setError("Select a bucket first — what kind of input is this?");
+      setError("Select a bucket first - what kind of input is this?");
       return;
     }
     setParsing(true);
@@ -162,7 +162,7 @@ export default function LabelingTool() {
         </p>
       </header>
 
-      {/* Bucket selection — required first */}
+      {/* Bucket selection - required first */}
       <section className="space-y-2">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
           1. Bucket {bucket ? "" : <span className="text-red-500">(required)</span>}
@@ -277,7 +277,7 @@ export default function LabelingTool() {
             </div>
             <div>
               <label className="mb-1 block text-sm font-medium">
-                Expected (gold JSON — edit as needed)
+                Expected (gold JSON - edit as needed)
               </label>
               <textarea
                 value={expectedJson}

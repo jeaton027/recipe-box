@@ -9,7 +9,7 @@ type Props = {
   title: string;
   /** Where the "back" arrow should navigate. Typically the recipe detail page. */
   backHref: string;
-  /** Recipe id — required to read/write Cook's Notes. */
+  /** Recipe id - required to read/write Cook's Notes. */
   recipeId: string;
   /** Initial value of cook_notes from the server. */
   initialCookNotes: string;
@@ -19,7 +19,7 @@ type Props = {
  * Sticky top bar for Cook Mode. Always visible at the top of the viewport
  * while in cook mode; provides the only exit path.
  *
- * Also owns the wake-lock lifecycle — held for the duration of cook mode
+ * Also owns the wake-lock lifecycle - held for the duration of cook mode
  * and released on unmount. A non-intrusive warning appears below the bar
  * if wake lock fails or isn't supported; silent otherwise.
  */
@@ -69,7 +69,7 @@ export default function CookHeader({
         <h1 className="flex-1 truncate text-center font-heading text-base font-semibold sm:text-lg">
           {title}
         </h1>
-        {/* Pencil — opens Cook's Notes sheet. Same horizontal weight
+        {/* Pencil - opens Cook's Notes sheet. Same horizontal weight
             as the back link so the title stays optically centered. */}
         <button
           type="button"
@@ -116,7 +116,7 @@ export default function CookHeader({
             />
           </svg>
           <span className="flex-1">
-            Screen may dim —{" "}
+            Screen may dim -{" "}
             {status === "unsupported"
               ? "your browser doesn't support keeping the screen awake."
               : "couldn't keep screen awake. Adjust your device's screen-timeout if needed."}

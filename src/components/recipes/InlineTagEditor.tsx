@@ -22,7 +22,7 @@ type Props = {
  *
  * Architecture:
  *   - `persistedTagIds` is the source of truth for what's saved.
- *   - When the picker opens, `draftTagIds` is seeded from persisted —
+ *   - When the picker opens, `draftTagIds` is seeded from persisted -
  *     all toggles in the picker mutate the draft only.
  *   - Done diffs draft vs persisted, applies optimistic update, then
  *     fires inserts + deletes against the recipe_tags join table.
@@ -87,7 +87,7 @@ export default function InlineTagEditor({ recipeId, initialTags }: Props) {
 
     // Run inserts and deletes sequentially. Each write returns its own
     // {error}; on the first failure we abort and revert to server state
-    // via router.refresh(). At most two queries — the latency cost of
+    // via router.refresh(). At most two queries - the latency cost of
     // serial vs parallel is trivial.
     let errMsg: string | null = null;
     if (added.length > 0) {
@@ -145,7 +145,7 @@ export default function InlineTagEditor({ recipeId, initialTags }: Props) {
 
       {/* Hidden indicator if the lazy load is mid-flight on first open.
           The picker still renders, just with no tags until allTags
-          resolves — usually <100ms so a spinner would feel laggy. */}
+          resolves - usually <100ms so a spinner would feel laggy. */}
       {loading && allTags === null && (
         <span className="sr-only">Loading tags…</span>
       )}

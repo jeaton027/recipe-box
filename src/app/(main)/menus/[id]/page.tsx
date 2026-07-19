@@ -4,6 +4,7 @@ import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import DeleteMenuButton from "./DeleteMenuButton";
 import type { Recipe } from "@/lib/types/database";
+import StandaloneBackButton from "@/components/pwa/StandaloneBackButton";
 
 const courseOrder = ["main", "side", "starter", "drink", "dessert", "other"] as const;
 const courseLabels: Record<string, string> = {
@@ -69,6 +70,7 @@ export default async function MenuDetailPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+      <StandaloneBackButton />
       <div className="mb-6">
         <div className="flex items-start justify-between">
           <div>

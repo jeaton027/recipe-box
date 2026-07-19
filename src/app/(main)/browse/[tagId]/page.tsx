@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import RecipeGrid from "@/components/recipes/RecipeGrid";
 import RecipeListItem from "@/components/browse/RecipeListItem";
 import type { Recipe } from "@/lib/types/database";
+import StandaloneBackButton from "@/components/pwa/StandaloneBackButton";
 
 export default async function TagBrowsePage({
   params,
@@ -45,6 +46,7 @@ export default async function TagBrowsePage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <StandaloneBackButton />
       {/* Header */}
       <div className="mb-6 flex items-center justify-between">
         <div>

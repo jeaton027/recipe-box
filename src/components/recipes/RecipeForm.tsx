@@ -31,7 +31,7 @@ type StepItem =
 // Client-side parsers for paste-and-parse feature
 function parseIngredientText(text: string): IngredientItem[] {
   // stripEmoji here scrubs decorative emojis from pasted lines before
-  // any tokenizing/regex work happens — keeps quantities/units clean.
+  // any tokenizing/regex work happens - keeps quantities/units clean.
   const lines = text.split("\n").map((l) => stripEmoji(l).trim()).filter(Boolean);
   const items: IngredientItem[] = [];
   for (const line of lines) {
@@ -180,7 +180,7 @@ export default function RecipeForm({ recipe, tags }: RecipeFormProps) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Original snapshot state — only relevant for new recipes. If the user clicks
+  // Original snapshot state - only relevant for new recipes. If the user clicks
   // "Lock as Original", we capture the form state at that moment into `lockedSnapshot`.
   // On save, we write `lockedSnapshot` if present, else serialize the final form state.
   // Once locked it cannot be unlocked; this is a one-time operation.
@@ -292,7 +292,7 @@ export default function RecipeForm({ recipe, tags }: RecipeFormProps) {
         if (data._variationSourceId) setVariationSourceId(data._variationSourceId);
       }
     } else if (searchParams.get("source") === "variation") {
-      // Loading a variation draft — no DB writes have occurred yet. The
+      // Loading a variation draft - no DB writes have occurred yet. The
       // source recipe's data was placed in sessionStorage by
       // ManageVariationsOverlay's "Create a copy" action. We materialize
       // everything into form state, and only commit to the DB when the
@@ -671,7 +671,7 @@ export default function RecipeForm({ recipe, tags }: RecipeFormProps) {
     } else {
       // Attach the original snapshot. Use the user's locked snapshot if they
       // clicked "Lock as Original"; otherwise capture the current form state.
-      // This write happens once, on initial insert — never updated afterwards.
+      // This write happens once, on initial insert - never updated afterwards.
       const snapshotToSave = lockedSnapshot ?? buildSnapshot();
       const { data, error: insertError } = await supabase
         .from("recipes")
@@ -740,7 +740,7 @@ export default function RecipeForm({ recipe, tags }: RecipeFormProps) {
     };
   }
 
-  // Row: sets visual indicator on hover (no onDrop — container handles it)
+  // Row: sets visual indicator on hover (no onDrop - container handles it)
   function ingredientDropHandlers(i: number) {
     return {
       onDragOver: (e: React.DragEvent) => {
@@ -809,7 +809,7 @@ export default function RecipeForm({ recipe, tags }: RecipeFormProps) {
           placeholder="Recipe name" />
       </div>
 
-      {/* Variation label — only shown for recipes that are part of a family */}
+      {/* Variation label - only shown for recipes that are part of a family */}
       {(recipe?.family_id || variationSourceId || variantLabel) && (
         <div>
           <label htmlFor="variant_label" className="block text-sm font-medium">
@@ -978,7 +978,7 @@ export default function RecipeForm({ recipe, tags }: RecipeFormProps) {
             />
           </div>
         </div>
-        {/* Prep / Cook — single input by default; typing "20-30" auto-splits
+        {/* Prep / Cook - single input by default; typing "20-30" auto-splits
             into a min/max range and reveals the second input. Mirrors the
             mobile app's rangeRow / rangeInput / rangeDash pattern. */}
         {[
@@ -1051,7 +1051,7 @@ export default function RecipeForm({ recipe, tags }: RecipeFormProps) {
               <textarea
                 value={ingredientPasteText}
                 onChange={(e) => setIngredientPasteText(e.target.value)}
-                placeholder="Paste ingredients here — one per line"
+                placeholder="Paste ingredients here - one per line"
                 rows={5}
                 className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm resize-y focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
               />
@@ -1202,7 +1202,7 @@ export default function RecipeForm({ recipe, tags }: RecipeFormProps) {
               <textarea
                 value={stepPasteText}
                 onChange={(e) => setStepPasteText(e.target.value)}
-                placeholder="Paste steps here — one per line or numbered"
+                placeholder="Paste steps here - one per line or numbered"
                 rows={5}
                 className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm resize-y focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
               />
@@ -1352,7 +1352,7 @@ export default function RecipeForm({ recipe, tags }: RecipeFormProps) {
           placeholder="Personal notes, tips, variations..." />
       </div>
 
-      {/* Tags — quick tags + overlay for full list */}
+      {/* Tags - quick tags + overlay for full list */}
       <fieldset>
         <legend className="text-sm font-medium">Tags</legend>
         <div className="mt-3 space-y-4">
@@ -1480,7 +1480,7 @@ export default function RecipeForm({ recipe, tags }: RecipeFormProps) {
           Cancel
         </button>
 
-        {/* Lock as Original — new recipes only. Once clicked, locked state is
+        {/* Lock as Original - new recipes only. Once clicked, locked state is
             permanent for this draft and will be written on save. */}
         {!isEditing && (
           <div className="ml-auto">

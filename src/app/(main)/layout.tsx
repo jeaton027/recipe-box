@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import MobileNav from "@/components/layout/MobileNav";
 import Footer from "@/components/layout/Footer";
+import InstallBanner from "@/components/pwa/InstallBanner";
 
 /**
  * Layout for the normal app experience: top navbar, footer, and mobile
@@ -20,7 +21,7 @@ export default function MainLayout({
   // this padding just reserves viewport space for it.
   // The `print:*` utilities below strip the app chrome (nav, footer,
   // mobile bottom-nav, bottom padding) when the user prints / saves a
-  // page as PDF — recipe content alone gets put on paper. Per-page
+  // page as PDF - recipe content alone gets put on paper. Per-page
   // hides for action buttons live on the detail page.
   return (
     <div className="flex min-h-screen flex-col pb-16 md:pb-0 print:min-h-0 print:pb-0">
@@ -31,6 +32,7 @@ export default function MainLayout({
       <div className="print:hidden">
         <Footer />
         <MobileNav />
+        <InstallBanner />
       </div>
     </div>
   );

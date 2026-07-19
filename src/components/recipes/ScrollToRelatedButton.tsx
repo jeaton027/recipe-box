@@ -4,7 +4,7 @@
  * Small pill button that scrolls to the in-page Related section without
  * touching browser history. Using a plain anchor `<a href="#related">`
  * pushes a hash-only history entry, so Back has to unwind the hash before
- * actually leaving the page — looks broken to the user. scrollIntoView +
+ * actually leaving the page - looks broken to the user. scrollIntoView +
  * no history mutation avoids that entirely.
  */
 export default function ScrollToRelatedButton() {

@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import PendingSharesDot from "@/components/shares/PendingSharesDot";
 
 const navLinks = [
   { href: "/recipes", label: "Recipes" },
@@ -131,13 +132,14 @@ export default function Navbar() {
 
         <Link
           href="/profile"
-          className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
+          className={`relative flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
             pathname === "/profile"
               ? "bg-accent-light text-accent-dark"
               : "bg-gray-100 text-muted hover:bg-accent-light hover:text-accent-dark"
           }`}
           title="Profile"
         >
+          <PendingSharesDot />
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
           </svg>

@@ -12,9 +12,10 @@ import RecipeStatusToggle from "@/components/recipes/RecipeStatusToggle";
 import InlineTagEditor from "@/components/recipes/InlineTagEditor";
 import CookNotesSection from "@/components/recipes/CookNotesSection";
 import SeenInMenus from "@/components/menus/SeenInMenus";
-import RelatedRecipes from "@/components/recipes/RelatedRecipes";
+import ServedWithAndRelated from "@/components/recipes/ServedWithAndRelated";
 import ScrollToRelatedButton from "@/components/recipes/ScrollToRelatedButton";
 import RecipeActionsMenu from "@/components/recipes/RecipeActionsMenu";
+import StandaloneBackButton from "@/components/pwa/StandaloneBackButton";
 
 export default async function RecipeDetailPage({
   params,
@@ -63,7 +64,8 @@ export default async function RecipeDetailPage({
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      {/* Header — desktop: side-by-side, mobile: stacked */}
+      <StandaloneBackButton />
+      {/* Header - desktop: side-by-side, mobile: stacked */}
       <div className="mb-4">
 		<div className="flex flex-col">
 			
@@ -73,12 +75,14 @@ export default async function RecipeDetailPage({
 				<div className="flex items-center justify-end gap-2">
 					<SaveMenu
 						recipeId={recipe.id}
+						recipeTitle={recipe.title}
 						recipeThumbnail={recipe.thumbnail_url}
 						inLineup={!!recipe.in_lineup}
 					/>
 					<RecipeActionsMenu
 						recipeId={recipe.id}
 						recipeSlug={recipe.slug}
+						recipeTitle={recipe.title}
 						familyId={recipe.family_id}
 						siblingIds={siblingVariations.map((s) => s.id)}
 					/>
@@ -107,7 +111,7 @@ export default async function RecipeDetailPage({
 		</div>
 		</div>
 
-      {/* Variation pills (left) and Compare + Cook Mode (right) — above thumbnail */}
+      {/* Variation pills (left) and Compare + Cook Mode (right) - above thumbnail */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <VariationPills siblings={siblingVariations} />
         <div className="ml-auto flex items-center gap-2">
@@ -184,10 +188,10 @@ export default async function RecipeDetailPage({
         </div>
       )}
 
-		{/* Tags — top 4 by specificity, rest collapsed */}
+		{/* Tags - top 4 by specificity, rest collapsed */}
 		{/* mb-6 lives here (not on TagPills) so the gap above the
 		    CookMode button stays consistent whether or not the recipe
-		    has any tags — TagPills returns null when empty. */}
+		    has any tags - TagPills returns null when empty. */}
 		<div className="mb-6 flex items-start justify-between gap-2 print:hidden">
 			<InlineTagEditor recipeId={recipe.id} initialTags={recipeTags} />
 			<ScrollToRelatedButton />
@@ -252,13 +256,13 @@ export default async function RecipeDetailPage({
         </section>
       )}
 
-      {/* Cook's Notes — user's running journal, between Notes and Related */}
+      {/* Cook's Notes - user's running journal, between Notes and Related */}
       <CookNotesSection recipeId={recipe.id} initial={recipe.cook_notes ?? ""} />
 
-      {/* Related: cross-menu recipes + seen-in menus + source */}
+      {/* Related: served-with groups + cross-menu recipes + seen-in menus + source */}
       <section id="related" className="mt-8 scroll-mt-20 space-y-4">
         <div className="print:hidden">
-          <RelatedRecipes recipeId={recipe.id} />
+          <ServedWithAndRelated recipeId={recipe.id} />
         </div>
         <div className="print:hidden">
           <SeenInMenus recipeId={recipe.id} />
@@ -283,6 +287,16 @@ export default async function RecipeDetailPage({
               />
             </div>
           </div>
+        )}
+        {recipe.shared_from && (
+          <p className="text-sm text-muted">
+            From <span className="text-foreground">{recipe.shared_from}</span>
+            {recipe.shared_at &&
+              `, ${new Date(recipe.shared_at).toLocaleDateString(undefined, {
+                month: "short",
+                year: "numeric",
+              })}`}
+          </p>
         )}
       </section>
     </div>

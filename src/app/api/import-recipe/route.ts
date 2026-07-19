@@ -64,7 +64,7 @@ function htmlToMarkdown(html: string): string {
 }
 
 // Walks forward from an opening <div> tag counting <div>/</div> to find
-// the matching close — more robust than a naive non-greedy regex when the
+// the matching close - more robust than a naive non-greedy regex when the
 // notes container has nested elements.
 function extractContainerByClass(html: string, className: string): string | null {
   const openRegex = new RegExp(
@@ -102,7 +102,7 @@ function extractContainerByClass(html: string, className: string): string | null
 function extractNotesFromSchema(
   schema: Record<string, unknown>
 ): string | null {
-  // `recipeNotes` — string or array of strings
+  // `recipeNotes` - string or array of strings
   const rn = schema.recipeNotes;
   if (typeof rn === "string" && rn.trim()) return rn.trim();
   if (Array.isArray(rn)) {
@@ -159,11 +159,11 @@ function extractNotesFromHtml(html: string): string | null {
 // Strip a redundant heading from the start of the extracted notes
 // block. Some recipe-card plugins render the heading inside the notes
 // container, and after htmlToMarkdown the heading collides with the
-// body — sometimes with no whitespace at all (e.g.
+// body - sometimes with no whitespace at all (e.g.
 // "NotesI usually use chicken thighs..." from zestfulkitchen.com).
 //
 // Covers: "Note", "Notes", "Tip", "Tips", "Pro Tip(s)", "Chef's Tip(s)",
-// "Chef's Note(s)" — with or without trailing colon, any case.
+// "Chef's Note(s)" - with or without trailing colon, any case.
 const NOTES_HEADER_STRIP_RE =
   /^\s*(?:notes?|tips?|pro\s*tips?|chef'?s?\s*(?:notes?|tips?))\s*:?\s*/i;
 
@@ -250,9 +250,9 @@ export async function POST(req: NextRequest) {
   }
 
   // 4) parse duration to {min, max} minutes. Handles three shapes:
-  //    - ISO 8601 ("PT1H30M") — single value
-  //    - Plain range ("15-20 minutes", "1 to 2 hours") — both
-  //    - Plain single ("15 minutes") — single value
+  //    - ISO 8601 ("PT1H30M") - single value
+  //    - Plain range ("15-20 minutes", "1 to 2 hours") - both
+  //    - Plain single ("15 minutes") - single value
   // JSON-LD is supposed to be ISO, but real recipe sites are messy and
   // sometimes drop the raw user-entered string into prepTime/cookTime.
   function parseDuration(val: unknown): { min: number | null; max: number | null } {
@@ -264,7 +264,7 @@ export async function POST(req: NextRequest) {
       const total = parseInt(h ?? "0") * 60 + parseInt(m ?? "0");
       return { min: total || null, max: null };
     }
-    // Plain text — look for range first, then single.
+    // Plain text - look for range first, then single.
     const range = val.match(/(\d+)\s*(?:[-–]|to)\s*(\d+)\s*(hours?|hrs?|minutes?|mins?)?/i);
     if (range) {
       const isHours = /hours?|hrs?/i.test(range[3] ?? "");
@@ -296,7 +296,7 @@ export async function POST(req: NextRequest) {
     return { min: null, max: null };
   }
 
-  // 6) parse ingredients — attempt to split "2 cups flour" into parts
+  // 6) parse ingredients - attempt to split "2 cups flour" into parts
   // Many recipe plugins (WPRM, Tasty, Mediavine) strip section headers from
   // the JSON-LD recipeIngredient array but keep them in the HTML. We scrape
   // the DOM to recover group names and interleave them as § dividers.
@@ -358,7 +358,7 @@ export async function POST(req: NextRequest) {
 
   const htmlGroups = extractIngredientGroupsFromHtml(html);
   if (htmlGroups && htmlGroups.length > 0) {
-    // HTML groups found — use them (they include section dividers)
+    // HTML groups found - use them (they include section dividers)
     ingredients = htmlGroups.map((entry) => {
       if (entry.divider) {
         return { quantity: null, quantity_max: null, unit: "§", name: entry.divider };
@@ -381,7 +381,7 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // 7)parse steps — handles flat HowToStep arrays AND nested HowToSection
+  // 7)parse steps - handles flat HowToStep arrays AND nested HowToSection
   const rawSteps = Array.isArray(schema.recipeInstructions)
     ? schema.recipeInstructions
     : [];
@@ -409,12 +409,12 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // 8) collect images — take best single image from schema, plus step images
+  // 8) collect images - take best single image from schema, plus step images
   function getBestImage(img: unknown): string | null {
     if (!img) return null;
     if (typeof img === "string") return img.startsWith("http") ? img : null;
     if (Array.isArray(img)) {
-      // Array of ImageObjects (same photo, different sizes) — pick highest resolution
+      // Array of ImageObjects (same photo, different sizes) - pick highest resolution
       const candidates = img
         .map((item) => {
           if (typeof item === "string") return { url: item, width: 0 };

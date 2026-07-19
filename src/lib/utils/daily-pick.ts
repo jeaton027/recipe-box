@@ -1,4 +1,4 @@
-// Deterministic daily pick — same tag all day, changes at midnight.
+// Deterministic daily pick - same tag all day, changes at midnight.
 // Uses a simple hash of the date string to index into the array.
 
 function hashString(str: string): number {

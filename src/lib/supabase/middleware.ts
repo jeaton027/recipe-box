@@ -35,7 +35,10 @@ export async function updateSession(request: NextRequest) {
     request.nextUrl.pathname.startsWith("/signup") ||
     request.nextUrl.pathname.startsWith("/api/auth");
 
-  if (!user && !isAuthPage) {
+  // Public pages: /install gets texted to people without accounts.
+  const isPublicPage = request.nextUrl.pathname === "/install";
+
+  if (!user && !isAuthPage && !isPublicPage) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);

@@ -1,7 +1,7 @@
 -- Original snapshot: immutable JSON copy of the recipe at a chosen moment.
 -- Captured either manually via "Lock as Original" on the Add Recipe page,
 -- or automatically on first save if the user never clicked it. Never updated
--- after the initial write — read-only reference material.
+-- after the initial write - read-only reference material.
 --
 -- Shape (see src/lib/types/database.ts OriginalSnapshot for the TS contract):
 -- {

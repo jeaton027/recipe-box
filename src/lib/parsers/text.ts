@@ -1,6 +1,6 @@
 /**
  * Strip emoji and emoji-related codepoints from a string. Used to scrub
- * decorative emojis from parsed recipe text — common in Instagram
+ * decorative emojis from parsed recipe text - common in Instagram
  * captions ("BEST cookies"), and occasionally in scraped HTML titles or
  * descriptions.
  *
@@ -14,9 +14,9 @@
  *   - Tag characters (U+E0020 through U+E007F) used in subdivision flags
  *
  * Deliberately NOT stripped:
- *   - Digits, ASCII punctuation — these have `Emoji=Yes` in Unicode but
+ *   - Digits, ASCII punctuation - these have `Emoji=Yes` in Unicode but
  *     we obviously want them in recipes (e.g. "1/2 cup", "350").
- *   - Vulgar fractions (1/8, 1/4, 1/2, ...) — these aren't classified
+ *   - Vulgar fractions (1/8, 1/4, 1/2, ...) - these aren't classified
  *     as Extended_Pictographic so they survive naturally.
  *
  * Whitespace left behind by stripped emojis is collapsed into single
@@ -44,13 +44,13 @@ export function stripEmoji(s: string): string {
  * Decode HTML entities in a string. Used wherever recipe text is pulled
  * out of raw HTML (notes scraped from plugin containers, fallback title
  * extraction, etc.). JSON-LD content is usually pre-decoded by the
- * site's CMS but raw-HTML paths are not — and previously this function
+ * site's CMS but raw-HTML paths are not - and previously this function
  * only handled 7 entities, which is why scraped notes were rendering
  * "&mdash;" / "&rsquo;" / "&frac12;" verbatim.
  *
  * Strategy: one regex pass for named entities (lookup map), one for
  * decimal numeric refs, one for hex numeric refs. `&amp;` is included
- * in the map and will be matched in that single pass — which means a
+ * in the map and will be matched in that single pass - which means a
  * doubly-encoded "&amp;mdash;" decodes to "&mdash;" (literal), matching
  * browser behavior. We don't recursively decode.
  */
@@ -102,12 +102,12 @@ const NAMED_ENTITIES: Record<string, string> = {
  * If a title arrives in all caps ("TURMERIC TOFU KEBABS"), convert it to
  * title case where every whitespace-separated word starts with a capital
  * letter ("Turmeric Tofu Kebabs"). Filler words like "with" / "of" /
- * "the" are intentionally capitalized too — this is a "first letter of
+ * "the" are intentionally capitalized too - this is a "first letter of
  * each word" convention, not English-style title case (which lowercases
  * articles and short prepositions).
  *
  * Mixed-case titles are left untouched. We detect "all caps" by the
- * absence of any Unicode lowercase letter — so "ÉCLAIRS DE PARIS"
+ * absence of any Unicode lowercase letter - so "ÉCLAIRS DE PARIS"
  * triggers, but "Lemon Garlic Parm Sprouts!" doesn't.
  *
  * Edge behavior:

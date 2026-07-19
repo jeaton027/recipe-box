@@ -32,7 +32,7 @@ export type RecipePickerOverlayProps = {
 
   /** Recipe IDs to hide entirely (e.g. current recipe, existing siblings). */
   excludeIds?: Set<string>;
-  /** Per-recipe disable check — shown greyed out at the bottom of results. */
+  /** Per-recipe disable check - shown greyed out at the bottom of results. */
   isDisabled?: (recipe: Recipe) => boolean;
   /** Tooltip shown when hovering a disabled recipe card. */
   disabledTooltip?: string;
@@ -204,7 +204,7 @@ export default function RecipePickerOverlay({
       pool = pool.filter((r) => r.title.toLowerCase().includes(q));
     }
 
-    // Tag filter — recipe must have ALL selected tags
+    // Tag filter - recipe must have ALL selected tags
     if (filterTagIds.length > 0) {
       pool = pool.filter((r) => {
         const rTags = recipeTagMap[r.id] ?? [];
@@ -352,7 +352,7 @@ export default function RecipePickerOverlay({
 
           {/* Filter button + tray + browse tabs */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            {/* Filter button — left-aligned */}
+            {/* Filter button - left-aligned */}
             <button
               type="button"
               onClick={() => setFilterOpen((o) => !o)}
@@ -375,7 +375,7 @@ export default function RecipePickerOverlay({
 
             {tray}
 
-            {/* Browse mode tabs — right-aligned */}
+            {/* Browse mode tabs - right-aligned */}
             <div className="ml-auto flex gap-1">
               {(["all", "collections"] as BrowseMode[]).map((m) => (
                 <button
@@ -421,7 +421,7 @@ export default function RecipePickerOverlay({
           )}
         </div>
 
-        {/* ── Grid content — scrollable ─────────────────────── */}
+        {/* ── Grid content - scrollable ─────────────────────── */}
         <div className="flex-1 overflow-y-auto p-4">
           {loading ? (
             <p className="py-12 text-center text-sm text-muted">Loading...</p>

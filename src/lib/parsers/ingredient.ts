@@ -9,13 +9,13 @@
  * coverage.
  *
  * Tiers, in order of preference:
- *   1. Range + unit + name        — "1-2 tsp sugar", "1/4-1/2 C flour"
- *   2. Range + name (no unit)     — "1-2 eggs"
- *   3. Compact range + unit       — "200-250g flour"
- *   4. Compact qty + unit         — "400g flour", "2tbsp sugar", "1/2c milk"
- *   5. Single qty + unit + name   — "1 1/2 cups all-purpose flour"
- *   6. Single qty + name          — "2 eggs"
- *   7. Fallback                   — whole string as name
+ *   1. Range + unit + name        - "1-2 tsp sugar", "1/4-1/2 C flour"
+ *   2. Range + name (no unit)     - "1-2 eggs"
+ *   3. Compact range + unit       - "200-250g flour"
+ *   4. Compact qty + unit         - "400g flour", "2tbsp sugar", "1/2c milk"
+ *   5. Single qty + unit + name   - "1 1/2 cups all-purpose flour"
+ *   6. Single qty + name          - "2 eggs"
+ *   7. Fallback                   - whole string as name
  */
 
 import { decodeHtml, stripEmoji } from "./text";
