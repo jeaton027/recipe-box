@@ -9,6 +9,26 @@ import Link from "next/link";
  */
 export const metadata = { title: "Install - Recipe Box" };
 
+// iCloud link for the "Save to Recipe Box" Shortcut (Shortcuts app →
+// share → Copy iCloud Link). Empty string shows a "coming soon" note
+// instead of the install button - see docs/pwa.md.
+const SHORTCUT_ICLOUD_URL = "https://www.icloud.com/shortcuts/eab565e9135549d19e151f13072deb58";
+
+const shortcutSteps = [
+  {
+    title: "Add the shortcut",
+    body: "Tap “Get the Shortcut” below, then “Add Shortcut”. One time only.",
+  },
+  {
+    title: "Find a recipe anywhere",
+    body: "In Safari, tap the Share button. In Instagram, tap the paper-plane under the post, then “Share to…”.",
+  },
+  {
+    title: "Tap “Save to Recipe Box”",
+    body: "It's in the list of apps in the share menu (scroll if needed). Recipe Box opens with the recipe already importing - look it over, tweak anything, and save.",
+  },
+];
+
 const steps = [
   {
     title: "Open this site in Safari",
@@ -65,20 +85,46 @@ export default function InstallPage() {
         </h2>
         <p className="mt-2 text-sm text-muted">
           Install the <strong>Save to Recipe Box</strong> shortcut once, and
-          “Save to Recipe Box” appears in your share menu everywhere. Found a
-          recipe on a blog or Instagram? Share → Save to Recipe Box, and the
-          import screen opens with the link already filled in.
+          “Save to Recipe Box” appears in your share menu everywhere.
         </p>
-        {/* TODO: replace with the real iCloud link once the Shortcut is
-            published from an iOS device - see docs/pwa.md */}
-        <p className="mt-4 rounded-lg border border-border bg-accent-light/40 p-4 text-sm">
-          Shortcut link coming soon - for now, copy the recipe&apos;s link,
-          open Recipe Box, and paste it on the{" "}
-          <Link href="/recipes/import" className="underline">
-            Import page
-          </Link>
-          .
-        </p>
+
+        {SHORTCUT_ICLOUD_URL ? (
+          <>
+            <ol className="mt-5 space-y-5">
+              {shortcutSteps.map((step, i) => (
+                <li key={step.title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-light font-semibold text-accent-dark">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-semibold">{step.title}</h3>
+                    <p className="text-sm text-muted">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <a
+              href={SHORTCUT_ICLOUD_URL}
+              className="mt-6 inline-block rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-dark"
+            >
+              Get the Shortcut
+            </a>
+            <p className="mt-3 text-xs text-muted">
+              Make sure you&apos;re signed in to Recipe Box first. The first
+              time you use it, your phone may ask permission to open
+              recipebox - allow it, that&apos;s the import kicking off.
+            </p>
+          </>
+        ) : (
+          <p className="mt-4 rounded-lg border border-border bg-accent-light/40 p-4 text-sm">
+            Shortcut link coming soon - for now, copy the recipe&apos;s link,
+            open Recipe Box, and paste it on the{" "}
+            <Link href="/recipes/import" className="underline">
+              Import page
+            </Link>
+            .
+          </p>
+        )}
       </section>
 
       <p className="mt-10 text-center text-sm text-muted">

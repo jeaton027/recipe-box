@@ -56,12 +56,19 @@ Build it once in the Shortcuts app (on any iPhone/iPad, or the simulator):
 
 1. New Shortcut → rename to **Save to Recipe Box**.
 2. Shortcut settings (ⓘ) → enable **Show in Share Sheet** → set accepted
-   types to **URLs** and **Text**.
-3. Add action **URL**, set it to:
-   `https://YOUR-DOMAIN/recipes/import?url=[Shortcut Input]`
-   (insert the magic variable "Shortcut Input" into the URL field).
-4. Add action **Open URLs**.
-5. Share the Shortcut → **Copy iCloud Link**, then replace the placeholder
+   types to **URLs** and **Text**. The editor should read "Receives URLs
+   and Text from Share Sheet".
+3. Add action **URL Encode** (a Text action), encoding **Shortcut Input**.
+   This protects shared links that carry their own query strings
+   (Instagram's `?igsh=...` etc.) from splitting our `?url=` parameter.
+4. Add action **Open URL**, set to:
+   `https://YOUR-DOMAIN/recipes/import?url=` followed by the
+   **URL Encoded Text** variable. Insert it as a variable chip (from the
+   variable picker) — typed-out text won't substitute.
+5. Test from the Mac share menu: Safari on any recipe page → Share →
+   Save to Recipe Box → the import page should open with the URL filled
+   (sign in first; logged-out visits drop the parameter).
+6. Share the Shortcut → **Copy iCloud Link**, then replace the placeholder
    in `src/app/install/page.tsx` with that link.
 
 ## Testing
