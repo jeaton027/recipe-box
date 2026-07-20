@@ -63,30 +63,38 @@ export default async function RecipeDetailPage({
   const siblingVariations = (siblings ?? []) as { id: string; slug: string; title: string; variant_label: string | null }[];
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
+    <>
       {/* Sticky action bar: back (installed app only) on the left, save +
-          actions on the right. Stays pinned while scrolling long recipes. */}
-      {/* Solid background, no backdrop-blur: backdrop-filter would make this
-          bar the containing block for any `fixed` overlay opened from the
-          buttons inside it, trapping modals inside the bar. */}
-      <div className="sticky top-0 z-30 -mx-4 -mt-8 mb-4 flex items-center justify-between gap-2 border-b border-border bg-background px-4 py-2 sm:-mx-6 sm:px-6 print:hidden">
-        <StandaloneBackButton className="" />
-        <div className="ml-auto flex items-center gap-2">
-          <SaveMenu
-            recipeId={recipe.id}
-            recipeTitle={recipe.title}
-            recipeThumbnail={recipe.thumbnail_url}
-            inLineup={!!recipe.in_lineup}
-          />
-          <RecipeActionsMenu
-            recipeId={recipe.id}
-            recipeSlug={recipe.slug}
-            recipeTitle={recipe.title}
-            familyId={recipe.family_id}
-            siblingIds={siblingVariations.map((s) => s.id)}
-          />
+          actions on the right. Stays pinned while scrolling long recipes.
+          Two rules learned the hard way on iOS:
+          - No backdrop-blur: backdrop-filter makes the bar the containing
+            block for `fixed` overlays opened from its buttons, trapping
+            modals inside it.
+          - Full-width sibling of the content, not a negative-margin hack
+            inside the padded container: overlapping sticky elements hit
+            WebKit's stale sticky hit-testing, leaving the buttons
+            untappable until the first scroll. */}
+      <div className="sticky top-0 z-30 border-b border-border bg-background print:hidden">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-2 sm:px-6">
+          <StandaloneBackButton className="" />
+          <div className="ml-auto flex items-center gap-2">
+            <SaveMenu
+              recipeId={recipe.id}
+              recipeTitle={recipe.title}
+              recipeThumbnail={recipe.thumbnail_url}
+              inLineup={!!recipe.in_lineup}
+            />
+            <RecipeActionsMenu
+              recipeId={recipe.id}
+              recipeSlug={recipe.slug}
+              recipeTitle={recipe.title}
+              familyId={recipe.family_id}
+              siblingIds={siblingVariations.map((s) => s.id)}
+            />
+          </div>
         </div>
       </div>
+    <div className="mx-auto max-w-2xl px-4 pb-8 pt-4 sm:px-6">
       {/* Header - desktop: side-by-side, mobile: stacked */}
       <div className="mb-4">
 		<div className="flex flex-col">
@@ -302,5 +310,6 @@ export default async function RecipeDetailPage({
         )}
       </section>
     </div>
+    </>
   );
 }

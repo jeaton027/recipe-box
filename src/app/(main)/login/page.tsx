@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { friendlyAuthError } from "@/lib/utils/auth-errors";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -24,7 +25,7 @@ export default function LoginPage() {
     });
 
     if (error) {
-      setError(error.message);
+      setError(friendlyAuthError(error));
       setLoading(false);
     } else {
       router.push("/");
@@ -41,7 +42,7 @@ export default function LoginPage() {
     });
 
     if (error) {
-      setError(error.message);
+      setError(friendlyAuthError(error));
     }
   }
 

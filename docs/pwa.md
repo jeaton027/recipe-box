@@ -73,4 +73,12 @@ npm run build && npm run start
 ```
 
 Then test in the iOS Simulator (Safari → share → Add to Home Screen).
-Toggle offline via Settings in the simulator or Network Link Conditioner.
+
+**Testing offline against a local server: kill the server** (`Ctrl+C` /
+`lsof -ti :3000 | xargs kill`), don't turn off the Mac's Wi-Fi. The
+simulator reaches localhost without Wi-Fi, so Wi-Fi-off creates a state
+that can't happen on a real phone: the app server responds but Supabase is
+unreachable, every page auth-redirects to /login, and sign-in itself fails.
+Real devices offline lose the server too, which is what the service worker
+handles. (Testing against the Vercel preview URL, Wi-Fi-off is fine — the
+server really is unreachable then.)
