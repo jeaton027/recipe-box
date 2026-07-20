@@ -31,14 +31,12 @@ the same Supabase backend.
   for common recipe-plugin markup. Page images are offered for selection,
   and the source URL is always kept.
 - **Paste text**: a heuristic parser turns plain recipe text 
-   into structured fields. User self-designates text into sections:
-   Title, Description, "Ingredients", "Instructions" style sections)
+   into structured fields.
 - **Image only**: a recipe can be just a title, tags, and photos of a
   handwritten card or cookbook page.
-
-#### Planned
 - **Instagram**: paste a post URL to pull the thumbnail via oEmbed, then
   paste the caption text for parsing.
+
 
 ### Cook Mode
 
