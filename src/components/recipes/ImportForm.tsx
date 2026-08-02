@@ -60,6 +60,11 @@ export default function ImportForm({
           const data = await res.json();
           setIgThumbnail(data.thumbnail_url ?? null);
           setIgAuthor(data.author_name ?? null);
+          // Instagram blocks copying captions in its iOS app, so a scraped
+          // caption is auto-filled. Never overwrite what the user typed.
+          if (data.caption) {
+            setIgCaption((prev) => prev || data.caption);
+          }
         }
       } catch {
         // silently fail - thumbnail is optional
@@ -252,7 +257,9 @@ export default function ImportForm({
               {/* Caption paste area */}
               <div>
                 <label className="mb-1 block text-sm text-muted">
-                  Paste the recipe from the caption or comments
+                  {igCaption
+                    ? "Caption found - check it over, then import"
+                    : "Paste the recipe from the caption or comments"}
                 </label>
                 <textarea
                   value={igCaption}
@@ -262,7 +269,9 @@ export default function ImportForm({
                   className="block w-full rounded-md border border-border bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent resize-y"
                 />
                 <p className="mt-1 text-xs text-muted">
-                  Tip: long-press the caption on Instagram → Copy
+                  Tip: if the caption didn&apos;t appear automatically, open
+                  the post at instagram.com in your browser - captions can be
+                  selected and copied there (the Instagram app blocks it).
                 </p>
               </div>
 

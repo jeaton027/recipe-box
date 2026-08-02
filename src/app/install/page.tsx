@@ -25,7 +25,11 @@ const shortcutSteps = [
   },
   {
     title: "Tap “Save to Recipe Box”",
-    body: "It's in the list of apps in the share menu (scroll if needed). Recipe Box opens with the recipe already importing - look it over, tweak anything, and save.",
+    body: "It's in the list of apps in the share menu (scroll if needed). Recipe Box opens and starts importing - look it over, tweak anything, and save.",
+  },
+  {
+    title: "Instagram posts: check the caption",
+    body: "Instagram keeps recipes in the caption, so Recipe Box grabs it for you when it can - just review it and tap Import. If it couldn't be fetched, open the post at instagram.com in your browser and copy the caption there (the Instagram app blocks copying).",
   },
 ];
 

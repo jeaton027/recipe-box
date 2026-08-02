@@ -34,8 +34,9 @@ the same Supabase backend.
    into structured fields.
 - **Image only**: a recipe can be just a title, tags, and photos of a
   handwritten card or cookbook page.
-- **Instagram**: paste a post URL to pull the thumbnail via oEmbed, then
-  paste the caption text for parsing.
+- **Instagram**: paste a post URL and the server scrapes the post's public
+  meta tags for the thumbnail and caption (no Instagram API); the caption
+  auto-fills for parsing when available, with manual paste as fallback.
 
 
 ### Cook Mode
