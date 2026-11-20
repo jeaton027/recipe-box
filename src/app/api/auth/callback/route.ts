@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { safeNextPath } from "@/lib/utils/next-param";
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/";
+  // Validated: `next` rides in on the URL, so an unchecked value here would
+  // let a crafted confirmation link bounce users off-site after sign-in.
+  const next = safeNextPath(searchParams.get("next")) ?? "/";
 
   if (code) {
     const cookieStore = await cookies();

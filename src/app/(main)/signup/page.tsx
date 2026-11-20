@@ -1,19 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { friendlyAuthError } from "@/lib/utils/auth-errors";
+import { safeNextPath } from "@/lib/utils/next-param";
+import PasswordInput from "@/components/auth/PasswordInput";
 
-export default function SignupPage() {
+function SignupPageContent() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
   const supabase = createClient();
+  // Carried over from /login?next=… so a brand-new account still lands on
+  // the recipe they were trying to import.
+  const next = safeNextPath(useSearchParams().get("next"));
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
@@ -32,11 +36,14 @@ export default function SignupPage() {
       return;
     }
 
+    const callback = new URL("/api/auth/callback", window.location.origin);
+    if (next) callback.searchParams.set("next", next);
+
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/api/auth/callback`,
+        emailRedirectTo: callback.toString(),
       },
     });
 
@@ -44,16 +51,19 @@ export default function SignupPage() {
       setError(friendlyAuthError(error));
       setLoading(false);
     } else {
-      router.push("/");
-      router.refresh();
+      // See login page: full navigation preserves `next`'s query string
+      // and re-renders with the new session.
+      window.location.assign(next ?? "/");
     }
   }
 
   async function handleGoogleLogin() {
+    const callback = new URL("/api/auth/callback", window.location.origin);
+    if (next) callback.searchParams.set("next", next);
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/api/auth/callback`,
+        redirectTo: callback.toString(),
       },
     });
 
@@ -94,38 +104,25 @@ export default function SignupPage() {
             />
           </div>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium">
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="mt-1 block w-full rounded-md border border-border bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-              placeholder="At least 6 characters"
-            />
-          </div>
+          <PasswordInput
+            id="password"
+            label="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="new-password"
+            required
+            placeholder="At least 6 characters"
+          />
 
-          <div>
-            <label
-              htmlFor="confirmPassword"
-              className="block text-sm font-medium"
-            >
-              Confirm password
-            </label>
-            <input
-              id="confirmPassword"
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-              className="mt-1 block w-full rounded-md border border-border bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-              placeholder="Confirm your password"
-            />
-          </div>
+          <PasswordInput
+            id="confirmPassword"
+            label="Confirm password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            autoComplete="new-password"
+            required
+            placeholder="Confirm your password"
+          />
 
           <button
             type="submit"
@@ -173,7 +170,7 @@ export default function SignupPage() {
         <p className="text-center text-sm text-muted">
           Already have an account?{" "}
           <Link
-            href="/login"
+            href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"}
             className="font-medium text-accent hover:text-accent-dark"
           >
             Sign in
@@ -181,5 +178,14 @@ export default function SignupPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function SignupPage() {
+  // useSearchParams needs a Suspense boundary for prerendering.
+  return (
+    <Suspense fallback={null}>
+      <SignupPageContent />
+    </Suspense>
   );
 }

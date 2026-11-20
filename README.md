@@ -154,6 +154,10 @@ browser's would have been.
 1. Create a project at [supabase.com](https://supabase.com)
 2. Run the files in `supabase/migrations/` **in order** in the SQL Editor
 3. Create a storage bucket named `recipe-images` (Storage → New Bucket → Public: on)
+4. Authentication → URL Configuration: set **Site URL** to the deployed
+   origin (not `localhost`) and add both the deployed and local callbacks to
+   **Redirect URLs**. Site URL is what confirmation and password-reset emails
+   link to, so a localhost value silently breaks signup for everyone but you.
 
 ### 2. Configure environment
 

@@ -1,18 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { friendlyAuthError } from "@/lib/utils/auth-errors";
+import { safeNextPath } from "@/lib/utils/next-param";
+import PasswordInput from "@/components/auth/PasswordInput";
 
-export default function LoginPage() {
+function LoginPageContent() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
   const supabase = createClient();
+  // Set by middleware when an unauthenticated request was intercepted -
+  // typically /recipes/import?url=… from the share-sheet Shortcut.
+  const next = safeNextPath(useSearchParams().get("next"));
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -28,16 +32,21 @@ export default function LoginPage() {
       setError(friendlyAuthError(error));
       setLoading(false);
     } else {
-      router.push("/");
-      router.refresh();
+      // Full navigation, not router.push: the App Router's client cache
+      // drops the query string off `next` (the shared ?url= is the whole
+      // point), and a hard load guarantees the server re-renders with the
+      // session cookie that was just set.
+      window.location.assign(next ?? "/");
     }
   }
 
   async function handleGoogleLogin() {
+    const callback = new URL("/api/auth/callback", window.location.origin);
+    if (next) callback.searchParams.set("next", next);
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/api/auth/callback`,
+        redirectTo: callback.toString(),
       },
     });
 
@@ -78,20 +87,23 @@ export default function LoginPage() {
             />
           </div>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium">
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="mt-1 block w-full rounded-md border border-border bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-              placeholder="Your password"
-            />
-          </div>
+          <PasswordInput
+            id="password"
+            label="Password"
+            labelRight={
+              <Link
+                href="/forgot-password"
+                className="text-xs font-medium text-accent hover:text-accent-dark"
+              >
+                Forgot password?
+              </Link>
+            }
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            required
+            placeholder="Your password"
+          />
 
           <button
             type="submit"
@@ -139,7 +151,7 @@ export default function LoginPage() {
         <p className="text-center text-sm text-muted">
           Don&apos;t have an account?{" "}
           <Link
-            href="/signup"
+            href={next ? `/signup?next=${encodeURIComponent(next)}` : "/signup"}
             className="font-medium text-accent hover:text-accent-dark"
           >
             Sign up
@@ -147,5 +159,14 @@ export default function LoginPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  // useSearchParams needs a Suspense boundary for prerendering.
+  return (
+    <Suspense fallback={null}>
+      <LoginPageContent />
+    </Suspense>
   );
 }

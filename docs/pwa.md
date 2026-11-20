@@ -61,15 +61,19 @@ Build it once in the Shortcuts app (on any iPhone/iPad, or the simulator):
 3. Add action **URL Encode** (a Text action), encoding **Shortcut Input**.
    This protects shared links that carry their own query strings
    (Instagram's `?igsh=...` etc.) from splitting our `?url=` parameter.
-4. Add action **Open URL**, set to:
-   `https://YOUR-DOMAIN/recipes/import?url=` followed by the
-   **URL Encoded Text** variable. Insert it as a variable chip (from the
-   variable picker) — typed-out text won't substitute.
-5. Test from the Mac share menu: Safari on any recipe page → Share →
-   Save to Recipe Box → the import page should open with the URL filled
-   (sign in first; logged-out visits drop the parameter).
-6. Share the Shortcut → **Copy iCloud Link**, then replace the placeholder
-   in `src/app/install/page.tsx` with that link.
+4. Add action **Open URL**, set to exactly this — the **production** domain,
+   never localhost:
+
+   ```
+   https://recipe-box-umber.vercel.app/recipes/import?url=
+   ```
+
+   followed by the **URL Encoded Text** variable. Insert it as a variable
+   chip (from the variable picker) — typed-out text won't substitute.
+5. Share the Shortcut → **Copy iCloud Link**, then put that link in
+   `SHORTCUT_ICLOUD_URL` at the top of `src/app/install/page.tsx`. The link
+   is a **snapshot**: edit the shortcut later and you must re-share and
+   update this constant, or family members keep installing the old version.
 
 ## Testing
 
@@ -89,3 +93,4 @@ unreachable, every page auth-redirects to /login, and sign-in itself fails.
 Real devices offline lose the server too, which is what the service worker
 handles. (Testing against the Vercel preview URL, Wi-Fi-off is fine — the
 server really is unreachable then.)
+

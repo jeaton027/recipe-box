@@ -54,16 +54,30 @@ export default function SearchClient({
   const [pendingTagIds, setPendingTagIds] = useState<string[]>(initialTagIds);
   const [pendingStatus, setPendingStatus] = useState(initialStatus);
   const [isListView, setIsListView] = useState(false);
-  // null = user hasn't chosen a sort. Search results then keep the server's
-  // relevance order (title matches first); the browse list falls back to
+  // null = user hasn't chosen a sort; the browse list then falls back to
   // DEFAULT_SORT. Sorting is client-side - all rows are already loaded.
   const [sortKey, setSortKey] = useState<RecipeSortKey | null>(
     initialSort ?? null
   );
 
+  // Ordering has two modes, independent of which recipes are *shown*
+  // (that's the query ∩ tags ∩ status intersection, handled server-side):
+  //   - a committed text query → always relevance (title matches first),
+  //     because a typed term is the only thing carrying a ranking signal;
+  //   - otherwise → the chosen sort.
+  // A sort picked before searching isn't discarded, just dormant: the
+  // select is disabled and reads "Relevance" while searching, then the
+  // stored choice takes effect again once the query is cleared. Tag and
+  // status filters never trigger relevance - every match is equally
+  // relevant to a tag, so sorting stays useful there.
+  const isSearching = !!initialQuery;
+
   const sortedResults = useMemo(
-    () => (sortKey ? sortRecipes(initialRecipes, sortKey) : initialRecipes),
-    [initialRecipes, sortKey]
+    () =>
+      isSearching || !sortKey
+        ? initialRecipes
+        : sortRecipes(initialRecipes, sortKey),
+    [initialRecipes, sortKey, isSearching]
   );
   const sortedAll = useMemo(
     () => sortRecipes(allRecipes, sortKey ?? DEFAULT_SORT),
@@ -229,17 +243,30 @@ export default function SearchClient({
           )}
           {(hasResults || (!hasSearch && allRecipes.length > 0)) && (
             <div className="flex items-center gap-2">
+            {/* While searching, the control reads "Relevance" and is
+                disabled - never display an ordering that isn't the one on
+                screen. Clearing the search re-enables the stored choice. */}
             <select
-              value={sortKey ?? DEFAULT_SORT}
+              value={isSearching ? "relevance" : (sortKey ?? DEFAULT_SORT)}
               onChange={(e) => setSortKey(e.target.value as RecipeSortKey)}
+              disabled={isSearching}
               aria-label="Sort recipes"
-              className="rounded-lg border border-border bg-white px-2.5 py-2 text-sm text-foreground focus:border-accent focus:outline-none"
+              title={
+                isSearching
+                  ? "Search results are ordered by relevance"
+                  : undefined
+              }
+              className="rounded-lg border border-border bg-white px-2.5 py-2 text-sm text-foreground focus:border-accent focus:outline-none disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-muted"
             >
-              {sortOptions.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
+              {isSearching ? (
+                <option value="relevance">Relevance</option>
+              ) : (
+                sortOptions.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))
+              )}
             </select>
             <div className="flex items-center gap-1 rounded-lg border border-border p-1">
               <button
